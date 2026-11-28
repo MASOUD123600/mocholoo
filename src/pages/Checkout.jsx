@@ -84,6 +84,7 @@ export default function Checkout() {
         couponCode: t.discountLabel.startsWith("کد") ? coupon.code : "",
         referral: t.discountLabel === "تخفیف معرفی دوستان" ? profile.referredBy : "",
         shipping: t.shipping,
+        shippingLabel: t.shippingLabel,
         total: t.total,
         trackingCode,
         status: "در انتظار پرداخت",
@@ -183,7 +184,7 @@ export default function Checkout() {
           </div>
           <div className="row-between"><span>جمع کالاها</span><span>{fmt(t.subtotal)}</span></div>
           {t.discount > 0 && <div className="row-between good"><span>{t.discountLabel}</span><span>− {fmt(t.discount)}</span></div>}
-          <div className="row-between"><span>ارسال</span><span>{t.shipping ? fmt(t.shipping) : "رایگان"}</span></div>
+          <div className="row-between"><span>ارسال</span><span>{t.shipping ? fmt(t.shipping) : t.shippingLabel}</span></div>
           <div className="row-between total"><span>مبلغ قابل پرداخت</span><b>{fmt(t.total)}</b></div>
           <button className="btn btn-p btn-block btn-lg" disabled={busy}>{busy ? <Spinner /> : "ثبت سفارش و رفتن به پرداخت"}</button>
           <p className="muted small center">با ثبت سفارش، <Link to="/terms">قوانین فروشگاه</Link> را می‌پذیرید.</p>

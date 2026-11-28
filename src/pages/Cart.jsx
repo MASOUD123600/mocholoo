@@ -51,7 +51,7 @@ export default function Cart() {
         <aside className="card summary">
           <h3 className="card-title">خلاصه سفارش</h3>
           <div className="row-between"><span>جمع کالاها</span><span>{fmt(t.subtotal)}</span></div>
-          <div className="row-between"><span>هزینه ارسال</span><span>{t.shipping ? fmt(t.shipping) : "رایگان 🎉"}</span></div>
+          <div className="row-between"><span>هزینه ارسال</span><span>{t.shipping ? fmt(t.shipping) : t.shippingLabel}</span></div>
           <div className="row-between total"><span>قابل پرداخت</span><b>{fmt(t.total)}</b></div>
           <p className="muted small">کد تخفیف و تخفیف معرفی در مرحله بعد اعمال می‌شود.</p>
           <button className="btn btn-p btn-block btn-lg" onClick={() => nav(user ? "/checkout" : "/login?next=/checkout")}>ادامه فرایند خرید</button>

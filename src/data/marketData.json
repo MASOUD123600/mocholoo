@@ -1,163 +1,434 @@
 {
- "checkedAt": "2026-11-17",
+ "checkedAt": "2026-11-28",
  "updates": [
   {
    "id": "avocado-catnip-ball",
-   "price": 500000,
+   "price": 650000,
    "comparePrice": 0
   },
   {
    "id": "cat-grass-teething-stick",
-   "price": 314000,
+   "price": 520000,
    "comparePrice": 0
   },
   {
    "id": "chicken-drumstick-bone",
-   "price": 420000,
+   "price": 546000,
    "comparePrice": 0
   },
   {
    "id": "dog-shoes",
-   "price": 999000,
+   "price": 1299000,
    "comparePrice": 0
   },
   {
    "id": "dr-clauders-best-pearls",
-   "price": 340000,
+   "price": 377000,
    "comparePrice": 0
   },
   {
    "id": "europet-dog-diapers",
-   "price": 1290000,
-   "comparePrice": 0,
-   "name": "پوشک سگ ماده یوروپت سایز M (بسته ۱۰ عددی)"
+   "price": 1677000,
+   "comparePrice": 0
   },
   {
    "id": "europet-paste-line",
-   "price": 1490000,
+   "price": 1937000,
    "comparePrice": 0
   },
   {
    "id": "felix-tuna-jelly",
-   "price": 280000,
-   "comparePrice": 0,
-   "name": "پوچ گربه فلیکس طعم تن ماهی در ژله (۸۵ گرم)"
+   "price": 364000,
+   "comparePrice": 0
   },
   {
    "id": "fish-oil-omega3",
-   "price": 865000,
+   "price": 1125000,
    "comparePrice": 0
   },
   {
    "id": "josera-catelux",
-   "price": 5450000,
-   "comparePrice": 0,
-   "name": "غذای خشک گربه جوسرا کتلوکس (۲ کیلوگرم)"
+   "price": 7085000,
+   "comparePrice": 0
   },
   {
    "id": "josera-indoor",
-   "price": 5400000,
-   "comparePrice": 0,
-   "name": "غذای خشک گربه جوسرا ایندور (۲ کیلوگرم)"
+   "price": 7032000,
+   "comparePrice": 0
   },
   {
    "id": "josera-kitten",
-   "price": 6500000,
-   "comparePrice": 0,
-   "name": "غذای خشک بچه گربه جوسرا کیتن (۲ کیلوگرم)"
+   "price": 8450000,
+   "comparePrice": 0
   },
   {
    "id": "josera-leger",
-   "price": 5500000,
-   "comparePrice": 0,
-   "name": "غذای خشک گربه جوسرا لجر (۲ کیلوگرم)"
+   "price": 7150000,
+   "comparePrice": 0
   },
   {
    "id": "josera-sensicat",
-   "price": 5115000,
-   "comparePrice": 0,
-   "name": "غذای خشک گربه جوسرا سنسی کت (۲ کیلوگرم)"
+   "price": 6617000,
+   "comparePrice": 0
   },
   {
    "id": "josicat-crunchy-chicken",
-   "price": 19200000,
-   "comparePrice": 0,
-   "name": "غذای خشک گربه جوسی کت مرغ کرانچی (۱۰ کیلوگرم)"
+   "price": 24960000,
+   "comparePrice": 0
   },
   {
    "id": "nerano-turkey-dog-can",
-   "price": 287000,
+   "price": 291000,
    "comparePrice": 0
   },
   {
    "id": "nobby-licky-chicken-cheese",
-   "price": 320000,
+   "price": 416000,
    "comparePrice": 0
   },
   {
    "id": "persa-milk-powder",
-   "price": 720000,
+   "price": 1027000,
    "comparePrice": 0
   },
   {
    "id": "polka-puffer-vest",
-   "price": 1650000,
+   "price": 2145000,
    "comparePrice": 0
   },
   {
    "id": "self-clean-grooming-brush",
-   "price": 613000,
+   "price": 897000,
    "comparePrice": 0
   },
   {
    "id": "shayer-turkey-jerky",
-   "price": 687570,
+   "price": 894000,
    "comparePrice": 0
   },
   {
    "id": "smart-car-cat-toy",
-   "price": 2263000,
+   "price": 2942000,
    "comparePrice": 0
   },
   {
    "id": "steam-spray-brush",
-   "price": 420000,
+   "price": 545000,
    "comparePrice": 0
   },
   {
    "id": "teddy-fleece-sweater",
-   "price": 350000,
+   "price": 455000,
    "comparePrice": 0
   },
   {
    "id": "tumbler-ball-toy",
-   "price": 310000,
+   "price": 403000,
    "comparePrice": 0
   },
   {
    "id": "washable-heat-pants",
-   "price": 540000,
+   "price": 702000,
    "comparePrice": 0
   },
   {
    "id": "whiskas-can-chicken",
-   "price": 1468540,
-   "comparePrice": 0
-  },
-  {
-   "id": "whiskas-pouch-chicken",
-   "price": 315000,
+   "price": 1520000,
    "comparePrice": 0
   },
   {
    "id": "winston-cat-pouch",
-   "price": 350000,
-   "comparePrice": 0,
-   "name": "پوچ گربه وینستون (۱۰۰ گرم)"
+   "price": 455000,
+   "comparePrice": 0
   },
   {
    "id": "yonca-petguard-multivitamin",
-   "price": 1550000,
+   "price": 2015000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-toy-aimigo-384980",
+   "price": 182000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-care-persa-986729",
+   "price": 234000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-fidar-1496149",
+   "price": 7182000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-milk-mocholoo-1622187",
+   "price": 260000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-selben-1743400",
+   "price": 1131000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-supplement-beaphar-2013426",
+   "price": 3159000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-accessory-mocholoo-2141536",
+   "price": 2210000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-reflex-2224792",
+   "price": 7019000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-milk-persa-2784759",
+   "price": 1027000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-toy-mocholoo-3001426",
+   "price": 933000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-selben-3404025",
+   "price": 5135000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-mofid-3540612",
+   "price": 1015000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-treat-tidbit-3748026",
+   "price": 390000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-fidar-3871330",
+   "price": 4264000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-josera-4372125",
+   "price": 7150000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-treat-dreamies-4510233",
+   "price": 718000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-josera-4742101",
+   "price": 6333000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-toy-mocholoo-4800269",
+   "price": 390000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-care-tafteh-5327320",
+   "price": 546000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-supplement-titan-5537676",
+   "price": 1129000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-care-persa-5678160",
+   "price": 254000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-accessory-mocholoo-5773507",
+   "price": 2210000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-supplement-kako-6038409",
+   "price": 348000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-supplement-persa-6184101",
+   "price": 624000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-care-persa-6493913",
+   "price": 520000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-treat-tidbit-6586129",
+   "price": 363000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-selben-7397679",
+   "price": 1196000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-supplement-persa-7929885",
+   "price": 248000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-supplement-persa-8392326",
+   "price": 297000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-toy-mocholoo-9152533",
+   "price": 259000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-treat-wanpy-9695723",
+   "price": 708000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-wet-food-felix-9766053",
+   "price": 354000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-wet-food-gourmet-9864204",
+   "price": 473000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-shadow-10076979",
+   "price": 552000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-mofid-10310751",
+   "price": 3250000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-accessory-mocholoo-10406512",
+   "price": 580000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-dry-food-mofid-11500801",
+   "price": 638000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-treat-ono-12845648",
+   "price": 635000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-accessory-mocholoo-13853244",
+   "price": 2210000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-toy-mocholoo-14915916",
+   "price": 364000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-supplement-winston-15282693",
+   "price": 1762000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-accessory-daniel-15317419",
+   "price": 4613000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-treat-persa-15790875",
+   "price": 669000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-care-mocholoo-16169668",
+   "price": 1336000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-treat-winston-16622578",
+   "price": 1820000,
+   "comparePrice": 0
+  },
+  {
+   "id": "pet-care-mocholoo-19192461",
+   "price": 910000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-wet-food-pablo-20696007",
+   "price": 390000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-wet-food-pablo-20696303",
+   "price": 280000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-wet-food-pablo-20701713",
+   "price": 273000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-wet-food-dps-20727370",
+   "price": 390000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-vipet-20815034",
+   "price": 829000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-dry-food-vipet-20912876",
+   "price": 829000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-wet-food-nerano-21576404",
+   "price": 217000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-care-mioka-22488300",
+   "price": 585000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-care-petopia-22534828",
+   "price": 520000,
+   "comparePrice": 0
+  },
+  {
+   "id": "cat-care-pishol-22591379",
+   "price": 1612000,
+   "comparePrice": 0
+  },
+  {
+   "id": "dog-treat-shayer-22613060",
+   "price": 780000,
    "comparePrice": 0
   }
  ],
@@ -1703,9 +1974,9 @@
    "url": "https://www.digikala.com/product/dkp-21479953/",
    "seller": "هایپرپت ایران",
    "sellerUrl": "https://www.digikala.com/seller/DUMKM/",
-   "marketPrice": 314400,
+   "marketPrice": 400240,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1717,7 +1988,7 @@
    "sellerUrl": "",
    "marketPrice": 420000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1729,7 +2000,7 @@
    "sellerUrl": "",
    "marketPrice": 999000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1737,11 +2008,11 @@
   "dr-clauders-best-pearls": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-21549288/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "ملودی مهربانی",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
-   "marketPrice": 340000,
+   "marketPrice": 290000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1753,7 +2024,7 @@
    "sellerUrl": "",
    "marketPrice": 1290000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1765,7 +2036,7 @@
    "sellerUrl": "https://www.digikala.com/seller/DD4Z5/",
    "marketPrice": 1490000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1777,7 +2048,7 @@
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
    "marketPrice": 280000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1789,7 +2060,7 @@
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
    "marketPrice": 865120,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1797,11 +2068,11 @@
   "josera-catelux": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-3668449/",
-   "seller": "ملودی مهربانی",
+   "seller": "بازرگانی لیلاک",
    "sellerUrl": "https://www.digikala.com/seller/DD4Z5/",
    "marketPrice": 5450360,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1809,11 +2080,11 @@
   "josera-indoor": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-21634377/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "هایپرپت ایران",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
    "marketPrice": 5409000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1833,11 +2104,11 @@
   "josera-leger": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-4837481/",
-   "seller": "هایپرپت ایران",
+   "seller": "پت آباد",
    "sellerUrl": "https://www.digikala.com/seller/DUMKM/",
    "marketPrice": 5500000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1845,11 +2116,11 @@
   "josera-sensicat": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-4526232/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "ملودی مهربانی",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
-   "marketPrice": 5114730,
+   "marketPrice": 5089890,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1861,7 +2132,7 @@
    "sellerUrl": "https://www.digikala.com/seller/DD4Z5/",
    "marketPrice": 19200000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1869,11 +2140,11 @@
   "nerano-turkey-dog-can": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-21571516/",
-   "seller": "پتانا",
+   "seller": "نوین شارپ",
    "sellerUrl": "https://www.digikala.com/seller/HJKTX/",
-   "marketPrice": 287000,
+   "marketPrice": 223530,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1885,7 +2156,7 @@
    "sellerUrl": "",
    "marketPrice": 320000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1893,11 +2164,11 @@
   "persa-milk-powder": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-1935413/",
-   "seller": "بازرگانی کالادون",
+   "seller": "فروشگاه حیوانات خانگی کیپو",
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
-   "marketPrice": 720000,
+   "marketPrice": 790000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1909,7 +2180,7 @@
    "sellerUrl": "",
    "marketPrice": 1650000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1917,11 +2188,11 @@
   "self-clean-grooming-brush": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-10764458/",
-   "seller": "پت شاپ تهران",
+   "seller": "زیکسون شاپ",
    "sellerUrl": "",
-   "marketPrice": 613000,
+   "marketPrice": 690000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1933,7 +2204,7 @@
    "sellerUrl": "https://www.digikala.com/seller/DKHJJ/",
    "marketPrice": 687570,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1945,7 +2216,7 @@
    "sellerUrl": "",
    "marketPrice": 2262700,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1953,11 +2224,11 @@
   "steam-spray-brush": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-15078363/",
-   "seller": "فرپلاست",
+   "seller": "بازرگانی حانیه",
    "sellerUrl": "",
-   "marketPrice": 420000,
+   "marketPrice": 419000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1969,7 +2240,7 @@
    "sellerUrl": "",
    "marketPrice": 350000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1977,11 +2248,11 @@
   "tumbler-ball-toy": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-940937/",
-   "seller": "تیفاین",
+   "seller": "پت آباد",
    "sellerUrl": "",
    "marketPrice": 310000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -1993,7 +2264,7 @@
    "sellerUrl": "",
    "marketPrice": 540000,
    "match": "similar",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2001,11 +2272,11 @@
   "whiskas-can-chicken": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-15843624/",
-   "seller": "هایپرپت ایران",
+   "seller": "بازرگانی لیلاک",
    "sellerUrl": "https://www.digikala.com/seller/DUMKM/",
-   "marketPrice": 1468540,
+   "marketPrice": 1169210,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": [
@@ -2037,7 +2308,7 @@
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
    "marketPrice": 350000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-25",
    "phone": "",
    "note": "",
    "alt": []
@@ -2045,11 +2316,11 @@
   "yonca-petguard-multivitamin": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-14673069/",
-   "seller": "آراد پت شاپ",
+   "seller": "میکی پت استور",
    "sellerUrl": "",
    "marketPrice": 1550000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2061,7 +2332,7 @@
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
    "marketPrice": 139990,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2071,9 +2342,9 @@
    "url": "https://www.digikala.com/product/dkp-986729/",
    "seller": "رامکال پت شاپ",
    "sellerUrl": "https://www.digikala.com/seller/GG72U/",
-   "marketPrice": 179000,
+   "marketPrice": 180000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-25",
    "phone": "",
    "note": "",
    "alt": []
@@ -2085,7 +2356,7 @@
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 5525000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2095,9 +2366,9 @@
    "url": "https://www.digikala.com/product/dkp-1622187/",
    "seller": "خانه ریکو",
    "sellerUrl": "https://www.digikala.com/seller/HVZ3N/",
-   "marketPrice": 189000,
+   "marketPrice": 200000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2109,7 +2380,7 @@
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 870000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2117,11 +2388,11 @@
   "dog-supplement-beaphar-2013426": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-2013426/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "هایپرپت ایران",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
    "marketPrice": 2430000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2131,9 +2402,9 @@
    "url": "https://www.digikala.com/product/dkp-2141536/",
    "seller": "بازرگانی پتی",
    "sellerUrl": "https://www.digikala.com/seller/D3ASR/",
-   "marketPrice": 1500000,
+   "marketPrice": 1700000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2141,11 +2412,11 @@
   "dog-dry-food-reflex-2224792": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-2224792/",
-   "seller": "پوفی پت",
+   "seller": "هپ پت",
    "sellerUrl": "https://www.digikala.com/seller/AY6WF/",
    "marketPrice": 5399000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2155,9 +2426,9 @@
    "url": "https://www.digikala.com/product/dkp-2784759/",
    "seller": "فروشگاه حیوانات خانگی کیپو",
    "sellerUrl": "https://www.digikala.com/seller/D57R6/",
-   "marketPrice": 793000,
+   "marketPrice": 790000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2165,11 +2436,11 @@
   "cat-toy-mocholoo-3001426": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-3001426/",
-   "seller": "پت نپ شاپ",
+   "seller": "پت شاپ هشت",
    "sellerUrl": "https://www.digikala.com/seller/HHC7Y/",
-   "marketPrice": 699000,
+   "marketPrice": 718000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2181,7 +2452,7 @@
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 3950000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2191,9 +2462,9 @@
    "url": "https://www.digikala.com/product/dkp-3540612/",
    "seller": "دیجیا پت",
    "sellerUrl": "https://www.digikala.com/seller/5AF6J/",
-   "marketPrice": 785000,
+   "marketPrice": 780990,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2203,9 +2474,9 @@
    "url": "https://www.digikala.com/product/dkp-3748026/",
    "seller": "بازرگانی پتی",
    "sellerUrl": "https://www.digikala.com/seller/D3ASR/",
-   "marketPrice": 280000,
+   "marketPrice": 300000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2217,7 +2488,7 @@
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 3280000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2225,11 +2496,11 @@
   "cat-dry-food-josera-4372125": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-4372125/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "پت آباد",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
-   "marketPrice": 4927070,
+   "marketPrice": 5500000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2237,11 +2508,11 @@
   "cat-treat-dreamies-4510233": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-4510233/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "هایپرپت ایران",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
-   "marketPrice": 460440,
+   "marketPrice": 552000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2251,9 +2522,9 @@
    "url": "https://www.digikala.com/product/dkp-4742101/",
    "seller": "ملودی مهربانی",
    "sellerUrl": "https://www.digikala.com/seller/DD4Z5/",
-   "marketPrice": 4963440,
+   "marketPrice": 4871750,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2265,7 +2536,7 @@
    "sellerUrl": "https://www.digikala.com/seller/FR96A/",
    "marketPrice": 300000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2275,9 +2546,9 @@
    "url": "https://www.digikala.com/product/dkp-5327320/",
    "seller": "فرخا",
    "sellerUrl": "https://www.digikala.com/seller/GF3U9/",
-   "marketPrice": 400000,
+   "marketPrice": 420000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2287,9 +2558,9 @@
    "url": "https://www.digikala.com/product/dkp-5537676/",
    "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
-   "marketPrice": 874110,
+   "marketPrice": 868790,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2297,11 +2568,11 @@
   "pet-care-persa-5678160": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-5678160/",
-   "seller": "هایپرپت ایران",
+   "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/DUMKM/",
-   "marketPrice": 240000,
+   "marketPrice": 195280,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2311,9 +2582,9 @@
    "url": "https://www.digikala.com/product/dkp-5773507/",
    "seller": "الدوراشاپینگ",
    "sellerUrl": "https://www.digikala.com/seller/H4AVC/",
-   "marketPrice": 1600000,
+   "marketPrice": 1700000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2325,7 +2596,7 @@
    "sellerUrl": "https://www.digikala.com/seller/D57R6/",
    "marketPrice": 268000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2333,11 +2604,11 @@
   "dog-supplement-persa-6184101": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-6184101/",
-   "seller": "بازرگانی کالادون",
+   "seller": "پرسا پت",
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
-   "marketPrice": 350000,
+   "marketPrice": 480000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2345,11 +2616,11 @@
   "pet-care-persa-6493913": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-6493913/",
-   "seller": "بازرگانی کالادون",
+   "seller": "رامکال پت شاپ",
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
-   "marketPrice": 680550,
+   "marketPrice": 400000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2357,11 +2628,11 @@
   "dog-treat-tidbit-6586129": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-6586129/",
-   "seller": "بازرگانی پتی",
+   "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/D3ASR/",
-   "marketPrice": 260350,
+   "marketPrice": 279200,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2373,7 +2644,7 @@
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 920000,
    "match": "exact",
-   "checkedAt": "2026-11-04",
+   "checkedAt": "2026-11-25",
    "phone": "",
    "note": " ناموجود در دیجی‌کالا ۲۶ آبان",
    "alt": []
@@ -2381,11 +2652,11 @@
   "cat-supplement-persa-7929885": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-7929885/",
-   "seller": "پتیکور",
+   "seller": "فروشگاه حیوانات خانگی کیپو",
    "sellerUrl": "https://www.digikala.com/seller/HYTJS/",
-   "marketPrice": 198300,
+   "marketPrice": 191000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2393,11 +2664,11 @@
   "cat-supplement-persa-8392326": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-8392326/",
-   "seller": "پت آباد",
+   "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 228740,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2409,7 +2680,7 @@
    "sellerUrl": "https://www.digikala.com/seller/D6W32/",
    "marketPrice": 199000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2417,11 +2688,11 @@
   "cat-treat-wanpy-9695723": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-9695723/",
-   "seller": "پت آباد",
+   "seller": "هایپرپت ایران",
    "sellerUrl": "https://www.digikala.com/seller/petabad/",
    "marketPrice": 545000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2429,11 +2700,11 @@
   "cat-wet-food-felix-9766053": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-9766053/",
-   "seller": "بازرگانی لیلاک",
+   "seller": "ملودی مهربانی",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
-   "marketPrice": 282290,
+   "marketPrice": 272330,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2441,11 +2712,11 @@
   "cat-wet-food-gourmet-9864204": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-9864204/",
-   "seller": "هایپرپت ایران",
+   "seller": "ملودی مهربانی",
    "sellerUrl": "https://www.digikala.com/seller/DUMKM/",
-   "marketPrice": 421200,
+   "marketPrice": 363580,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2457,7 +2728,7 @@
    "sellerUrl": "https://www.digikala.com/seller/EH7M5/",
    "marketPrice": 425000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2467,9 +2738,9 @@
    "url": "https://www.digikala.com/product/dkp-10310751/",
    "seller": "دیجیا پت",
    "sellerUrl": "https://www.digikala.com/seller/5AF6J/",
-   "marketPrice": 2809990,
+   "marketPrice": 2500090,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2477,11 +2748,11 @@
   "pet-accessory-mocholoo-10406512": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-10406512/",
-   "seller": "بازرگانی ادریس",
+   "seller": "استور شاپ",
    "sellerUrl": "https://www.digikala.com/seller/F2SN2/",
    "marketPrice": 446000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2501,11 +2772,11 @@
   "dog-dry-food-mofid-11500801": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-11500801/",
-   "seller": "بازرگانی کالادون",
+   "seller": "دیجیا پت",
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
-   "marketPrice": 504980,
+   "marketPrice": 490990,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2513,11 +2784,11 @@
   "dog-treat-ono-12845648": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-12845648/",
-   "seller": "سین تکسچر",
+   "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/HJE5N/",
-   "marketPrice": 544360,
+   "marketPrice": 488200,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2525,11 +2796,11 @@
   "pet-accessory-mocholoo-13853244": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-13853244/",
-   "seller": "استودیو شکنج",
+   "seller": "الدوراشاپینگ",
    "sellerUrl": "https://www.digikala.com/seller/CXRSS/",
    "marketPrice": 1700000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2537,11 +2808,11 @@
   "cat-toy-mocholoo-14915916": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-14915916/",
-   "seller": "بانومد",
+   "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/5AEMA/",
    "marketPrice": 280000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2551,9 +2822,9 @@
    "url": "https://www.digikala.com/product/dkp-15282693/",
    "seller": "بازرگانی لیلاک",
    "sellerUrl": "https://www.digikala.com/seller/ANCT6/",
-   "marketPrice": 1489000,
+   "marketPrice": 1355580,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2565,7 +2836,7 @@
    "sellerUrl": "https://www.digikala.com/seller/CRPYG/",
    "marketPrice": 3548340,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2573,11 +2844,11 @@
   "cat-treat-persa-15790875": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-15790875/",
-   "seller": "زامزی شاپ",
+   "seller": "بازرگانی کالادون",
    "sellerUrl": "https://www.digikala.com/seller/HJ2T4/",
-   "marketPrice": 534990,
+   "marketPrice": 514990,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2589,7 +2860,7 @@
    "sellerUrl": "https://www.digikala.com/seller/HDV26/",
    "marketPrice": 1028000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2597,11 +2868,11 @@
   "cat-treat-winston-16622578": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-16622578/",
-   "seller": "هایپرپت ایران",
+   "seller": "پت آباد",
    "sellerUrl": "https://www.digikala.com/seller/DUMKM/",
-   "marketPrice": 1160000,
+   "marketPrice": 1400000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2621,11 +2892,11 @@
   "pet-care-mocholoo-19192461": {
    "source": "دیجی‌کالا",
    "url": "https://www.digikala.com/product/dkp-19192461/",
-   "seller": "پت شاپ چیکوپت",
+   "seller": "روما سنتر",
    "sellerUrl": "https://www.digikala.com/seller/GKT2P/",
    "marketPrice": 700000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2637,7 +2908,7 @@
    "sellerUrl": "https://www.digikala.com/seller/FX2KU/",
    "marketPrice": 300000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2647,9 +2918,9 @@
    "url": "https://www.digikala.com/product/dkp-20696303/",
    "seller": "آریل پت",
    "sellerUrl": "https://www.digikala.com/seller/FX2KU/",
-   "marketPrice": 195000,
+   "marketPrice": 215000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2659,9 +2930,9 @@
    "url": "https://www.digikala.com/product/dkp-20701713/",
    "seller": "آریل پت",
    "sellerUrl": "https://www.digikala.com/seller/FX2KU/",
-   "marketPrice": 200000,
+   "marketPrice": 210000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2685,7 +2956,7 @@
    "sellerUrl": "https://www.digikala.com/seller/ENKAG/",
    "marketPrice": 638000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2697,7 +2968,7 @@
    "sellerUrl": "https://www.digikala.com/seller/J4TKG/",
    "marketPrice": 638000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2709,7 +2980,7 @@
    "sellerUrl": "https://www.digikala.com/seller/HJKTX/",
    "marketPrice": 166900,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2719,9 +2990,9 @@
    "url": "https://www.digikala.com/product/dkp-22488300/",
    "seller": "میوکا پت",
    "sellerUrl": "https://www.digikala.com/seller/EJTW7/",
-   "marketPrice": 470000,
+   "marketPrice": 450000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2731,9 +3002,9 @@
    "url": "https://www.digikala.com/product/dkp-22534828/",
    "seller": "فروشگاه حیوانات خانگی کیپو",
    "sellerUrl": "https://www.digikala.com/seller/D57R6/",
-   "marketPrice": 415000,
+   "marketPrice": 400000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2745,7 +3016,7 @@
    "sellerUrl": "https://www.digikala.com/seller/A2K76/",
    "marketPrice": 1240000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []
@@ -2757,7 +3028,7 @@
    "sellerUrl": "https://www.digikala.com/seller/DKHJJ/",
    "marketPrice": 600000,
    "match": "exact",
-   "checkedAt": "2026-11-17",
+   "checkedAt": "2026-11-28",
    "phone": "",
    "note": "",
    "alt": []

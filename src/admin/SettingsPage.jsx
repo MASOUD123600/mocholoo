@@ -122,8 +122,8 @@ export default function SettingsPage() {
       </Section>
 
       <Section title="🚚 ارسال و تخفیف">
-        <Field label="هزینه ارسال (تومان) — ۰ یعنی رایگان" {...bind("shippingCost")} />
-        <Field label="حداقل خرید برای ارسال رایگان" {...bind("freeShippingMin")} />
+        <Field label="هزینه ارسال (تومان) — ۰ یعنی پس‌کرایه (مشتری هنگام تحویل می‌پردازد)" {...bind("shippingCost")} />
+        <Field label="حداقل خرید برای ارسال رایگان — ۰ یعنی ارسال رایگان نداریم" {...bind("freeShippingMin")} />
         <Field label="درصد تخفیف معرفی دوستان" {...bind("referralPercent")} />
       </Section>
 

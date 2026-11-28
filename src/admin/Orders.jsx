@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { Phone, Printer, Search } from "lucide-react";
+import { deleteDoc, doc, getDoc, serverTimestamp, updateDoc } from "firebase/firestore";
+import { ExternalLink, Phone, Printer, Search } from "lucide-react";
+import MARKET from "../data/marketData.json";
 import { db } from "../firebase";
 import { useApp } from "../store/AppContext";
 import { Img, Modal, Spinner } from "../components/ui";
@@ -18,6 +19,53 @@ const NEXT_STEP = {
 };
 // اگر مشتری با بله‌پی پرداخت کرده، تغییر وضعیت در بله به او خبر داده می‌شود
 const tellCustomer = (orderId) => callFn("order-status", { orderId }).catch(() => null);
+
+// تأمین‌کننده هر محصول: اول اطلاعاتی که مدیر در «بازار» ذخیره کرده (خصوصی)، بعد داده بازار دیجی‌کالا
+function useSuppliers() {
+  const [saved, setSaved] = useState({});
+  useEffect(() => {
+    getDoc(doc(db, "private", "suppliers")).then((s) => setSaved(s.data()?.map || {})).catch(() => {});
+  }, []);
+  return (id) => {
+    const m = MARKET.suppliers[id] || {};
+    const s = saved[id] || {};
+    const r = { ...m, ...s };
+    return r.seller || r.url || r.phone ? r : null;
+  };
+}
+
+function SupplyList({ order }) {
+  const supplierOf = useSuppliers();
+  const rows = (order.items || []).map((i) => ({ i, s: supplierOf(i.id) }));
+  const groups = {};
+  rows.forEach((r) => {
+    const key = r.s ? `${r.s.source || "دیجی‌کالا"} — ${r.s.seller || "فروشنده نامشخص"}` : "تأمین‌کننده ثبت نشده";
+    (groups[key] = groups[key] || []).push(r);
+  });
+  return (
+    <div className="card soft supply">
+      <h4>🛒 از کجا بخرم؟ <small className="muted">(فقط شما می‌بینید)</small></h4>
+      {Object.entries(groups).map(([key, list]) => (
+        <div key={key} className="supply-group">
+          <b>{key}</b>
+          {list[0].s?.phone && <a className="btn btn-sm btn-ghost" href={telLink(list[0].s.phone)}><Phone size={13} /> {toFa(list[0].s.phone)}</a>}
+          {list.map(({ i, s }) => (
+            <div key={i.id} className="supply-row">
+              <span>{i.name} <small>× {toFa(i.qty)}</small></span>
+              <span className="muted small">
+                {s?.buyPrice ? `خرید شما: ${fmt(s.buyPrice)}` : s?.marketPrice ? `دیجی‌کالا: ${fmt(s.marketPrice)}` : ""}
+                {s?.checkedAt && ` (${new Date(s.checkedAt).toLocaleDateString("fa-IR")})`}
+              </span>
+              {s?.url && <a className="btn btn-sm btn-p" href={s.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> خرید</a>}
+              {s?.note && <small className="muted">📝 {s.note}</small>}
+            </div>
+          ))}
+        </div>
+      ))}
+      <p className="muted small">برای ثبت فروشنده، شماره یا قیمت خرید خودتان به «بازار › تأمین‌کننده هر محصول» بروید.</p>
+    </div>
+  );
+}
 
 function OrderDetail({ order, onClose }) {
   const { settings, notify, productMap } = useApp();
@@ -95,11 +143,13 @@ function OrderDetail({ order, onClose }) {
             </div>
           ))}
           {order.discount > 0 && <div className="row-between good"><span>{order.discountLabel}{order.couponCode && ` (${order.couponCode})`}</span><span>− {fmt(order.discount)}</span></div>}
-          <div className="row-between"><span>ارسال</span><span>{order.shipping ? fmt(order.shipping) : "رایگان"}</span></div>
+          <div className="row-between"><span>ارسال</span><span>{order.shipping ? fmt(order.shipping) : order.shippingLabel || "پس‌کرایه"}</span></div>
           <div className="row-between total"><span>جمع کل</span><b>{fmt(order.total)}</b></div>
           {mismatch.length > 0 && <div className="alert alert-warn">⚠️ قیمت {toFa(mismatch.length)} قلم با قیمت فعلی سایت فرق دارد (ممکن است قیمت بعد از سفارش تغییر کرده باشد).</div>}
         </div>
       </div>
+
+      <SupplyList order={order} />
 
       {order.receipt && (
         <div className="card soft">

@@ -55,7 +55,7 @@ td,th{border:1px solid #ccc;padding:8px;text-align:right;font-size:13px}th{backg
 <table><thead><tr><th>#</th><th>کالا</th><th>تعداد</th><th>قیمت واحد (تومان)</th><th>جمع (تومان)</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="row"><span>جمع کالاها</span><span>${fa(order.subtotal)} تومان</span></div>
 ${order.discount ? `<div class="row"><span>${order.discountLabel}</span><span>− ${fa(order.discount)} تومان</span></div>` : ""}
-<div class="row"><span>ارسال</span><span>${order.shipping ? fa(order.shipping) + " تومان" : "رایگان"}</span></div>
+<div class="row"><span>ارسال</span><span>${order.shipping ? fa(order.shipping) + " تومان" : order.shippingLabel || "پس‌کرایه"}</span></div>
 <div class="row big"><span>مبلغ کل</span><span>${fa(order.total)} تومان</span></div>
 <div class="box"><b>گیرنده:</b> ${c.fullName || ""} — ${c.mobile || ""}<br><b>آدرس:</b> ${c.province || ""}، ${c.city || ""}، ${c.address || ""}<br><b>کد پستی:</b> ${c.postalCode || ""}${c.notes ? `<br><b>توضیحات:</b> ${c.notes}` : ""}</div>
 <script>setTimeout(()=>print(),300)</script></body></html>`);

@@ -668,3 +668,9 @@ a.order-row:hover { border-color: var(--primary); background: var(--soft); }
 .brand-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
 .brand-card b { font-size: 1.05rem; color: var(--primary, #118A8C); }
 .pcard-meta a { color: inherit; text-decoration: underline dotted; }
+
+/* پنل سفارش: از کجا بخرم */
+.supply { margin-top: 12px; }
+.supply-group { border-top: 1px dashed rgba(0,0,0,.12); padding: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.supply-group > b { color: var(--primary, #118A8C); }
+.supply-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }

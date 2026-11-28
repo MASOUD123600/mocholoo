@@ -34,6 +34,9 @@ export function computeTotals(items, { settings = {}, coupon = null, uid = null,
   discount = Math.min(discount, subtotal);
   const cost = n(settings.shippingCost);
   const freeMin = n(settings.freeShippingMin);
-  const shipping = cost === 0 || (freeMin > 0 && subtotal - discount >= freeMin) ? 0 : cost;
-  return { subtotal, discount, discountLabel, shipping, total: subtotal - discount + shipping };
+  // ارسال رایگان فقط وقتی «حداقل خرید برای ارسال رایگان» تنظیم شده باشد؛ هزینه ارسال ۰ یعنی پس‌کرایه (هنگام تحویل)
+  const freeShip = freeMin > 0 && subtotal - discount >= freeMin;
+  const shipping = freeShip ? 0 : cost;
+  const shippingLabel = freeShip ? "رایگان" : cost === 0 ? "پس‌کرایه (هنگام تحویل)" : "";
+  return { subtotal, discount, discountLabel, shipping, shippingLabel, total: subtotal - discount + shipping };
 }

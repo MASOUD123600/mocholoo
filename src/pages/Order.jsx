@@ -181,7 +181,7 @@ export default function Order() {
             ))}
           </div>
           {order.discount > 0 && <div className="row-between good"><span>{order.discountLabel}</span><span>− {fmt(order.discount)}</span></div>}
-          <div className="row-between"><span>ارسال</span><span>{order.shipping ? fmt(order.shipping) : "رایگان"}</span></div>
+          <div className="row-between"><span>ارسال</span><span>{order.shipping ? fmt(order.shipping) : order.shippingLabel || "پس‌کرایه"}</span></div>
           <div className="row-between total"><span>مبلغ کل</span><b>{fmt(order.total)}</b></div>
           <div className="addr-box">
             <b>{order.customerInfo?.fullName}</b> — {toFa(order.customerInfo?.mobile)}
