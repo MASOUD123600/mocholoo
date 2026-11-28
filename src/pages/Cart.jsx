@@ -53,6 +53,7 @@ export default function Cart() {
           <div className="row-between"><span>جمع کالاها</span><span>{fmt(t.subtotal)}</span></div>
           <div className="row-between"><span>هزینه ارسال</span><span>{t.shipping ? fmt(t.shipping) : t.shippingLabel}</span></div>
           <div className="row-between total"><span>قابل پرداخت</span><b>{fmt(t.total)}</b></div>
+          <ShippingNote t={t} />
           <p className="muted small">کد تخفیف و تخفیف معرفی در مرحله بعد اعمال می‌شود.</p>
           <button className="btn btn-p btn-block btn-lg" onClick={() => nav(user ? "/checkout" : "/login?next=/checkout")}>ادامه فرایند خرید</button>
           {!user && <p className="muted small center">برای ثبت سفارش وارد حساب کاربری شو یا ثبت‌نام کن.</p>}
@@ -72,5 +73,16 @@ export function Steps({ step }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+// پیام ارسال زیر خلاصه سفارش (سبد خرید و پرداخت)
+export function ShippingNote({ t }) {
+  if (t.freeShip) return <div className="alert alert-ok small">🎉 ارسال این سفارش رایگان است (خرید بالای {fmt(t.freeMin)}).</div>;
+  return (
+    <div className="alert alert-warn small">
+      🚚 {t.shipping ? <>هزینه ارسال {fmt(t.shipping)} است و به مبلغ سفارش اضافه شده.</> : <>هزینه ارسال به عهده خریدار است و هنگام تحویل به پیک پرداخت می‌شود (پس‌کرایه).</>}
+      {t.toFree > 0 && <> با {fmt(t.toFree)} خرید بیشتر، ارسال رایگان می‌شود.</>}
+    </div>
   );
 }

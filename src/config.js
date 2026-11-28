@@ -83,7 +83,7 @@ export const DEFAULT_SETTINGS = {
   mapUrl: MAIN_BRANCH.neshan || "",
   workHours: "",
   footerDesc: "پت شاپ موچولو؛ غذا و لوازم اصل سگ و گربه با مشاوره رایگان، در ۶ شعبه تهران و کرج و فروشگاه آنلاین.",
-  freeShippingMin: "0", // ۰ = ارسال رایگان نداریم
+  freeShippingMin: "10000000", // ارسال رایگان برای خرید از ۱۰ میلیون تومان؛ ۰ = ارسال رایگان نداریم
   shippingCost: "0",
   referralPercent: "10",
   // پرداخت

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ShippingNote } from "./Cart";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { addDoc, collection, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { CreditCard, MessageCircle, Tag } from "lucide-react";
@@ -186,6 +187,7 @@ export default function Checkout() {
           {t.discount > 0 && <div className="row-between good"><span>{t.discountLabel}</span><span>− {fmt(t.discount)}</span></div>}
           <div className="row-between"><span>ارسال</span><span>{t.shipping ? fmt(t.shipping) : t.shippingLabel}</span></div>
           <div className="row-between total"><span>مبلغ قابل پرداخت</span><b>{fmt(t.total)}</b></div>
+          <ShippingNote t={t} />
           <button className="btn btn-p btn-block btn-lg" disabled={busy}>{busy ? <Spinner /> : "ثبت سفارش و رفتن به پرداخت"}</button>
           <p className="muted small center">با ثبت سفارش، <Link to="/terms">قوانین فروشگاه</Link> را می‌پذیرید.</p>
         </aside>

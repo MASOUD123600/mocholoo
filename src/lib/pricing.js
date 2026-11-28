@@ -38,5 +38,6 @@ export function computeTotals(items, { settings = {}, coupon = null, uid = null,
   const freeShip = freeMin > 0 && subtotal - discount >= freeMin;
   const shipping = freeShip ? 0 : cost;
   const shippingLabel = freeShip ? "رایگان" : cost === 0 ? "پس‌کرایه (هنگام تحویل)" : "";
-  return { subtotal, discount, discountLabel, shipping, shippingLabel, total: subtotal - discount + shipping };
+  const toFree = freeMin > 0 && !freeShip ? freeMin - (subtotal - discount) : 0; // مبلغ باقی‌مانده تا ارسال رایگان
+  return { subtotal, discount, discountLabel, shipping, shippingLabel, freeShip, freeMin, toFree, total: subtotal - discount + shipping };
 }
