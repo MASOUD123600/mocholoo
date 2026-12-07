@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { auth } from "../firebase";
+import INFO from "../data/productInfo.json";
+import { productDetails, reviewStats } from "../lib/productInfo";
+import { FaqList } from "./SeoPages";
+import { faqJsonLd } from "../lib/seoLd";
 import { Link, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Heart, Minus, Phone, Plus, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
@@ -46,6 +51,91 @@ function Gallery({ images, name }) {
   );
 }
 
+// فرم نظر: فقط خریداران واقعی (سرور بررسی می‌کند) و بعد از تأیید مدیر نمایش داده می‌شود
+function ReviewForm({ p }) {
+  const { user } = useApp();
+  const [f, setF] = useState({ rating: 5, text: "", name: "" });
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (!user) return <p className="muted small">برای ثبت نظر <Link to={`/login?next=/p/${p.slug || p.id}`}>وارد حساب کاربری</Link> شوید؛ فقط خریداران این محصول می‌توانند نظر بدهند.</p>;
+  const send = async (e) => {
+    e.preventDefault();
+    setBusy(true); setMsg("");
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const r = await fetch("/.netlify/functions/review", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ productId: p.id, ...f }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "ثبت نظر ناموفق بود");
+      setMsg("ممنون! نظر شما ثبت شد و پس از تأیید نمایش داده می‌شود."); setF({ rating: 5, text: "", name: "" });
+    } catch (err) { setMsg(err.message); }
+    setBusy(false);
+  };
+  return (
+    <form className="form" onSubmit={send}>
+      <div className="row">
+        <label className="field"><span>نام نمایشی</span><input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="مثلاً: سارا، صاحب گربه پرشین" /></label>
+        <label className="field"><span>امتیاز</span><select value={f.rating} onChange={(e) => setF({ ...f, rating: Number(e.target.value) })}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)} ({toFa(n)})</option>)}</select></label>
+      </div>
+      <label className="field"><span>نظر شما درباره این محصول</span><textarea rows="3" value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} required minLength={10} /></label>
+      <button className="btn btn-p" disabled={busy}>{busy ? "..." : "ثبت نظر"}</button>
+      {msg && <p className="small">{msg}</p>}
+    </form>
+  );
+}
+
+function ProductDetails({ p, products }) {
+  const d = productDetails(p, INFO, products);
+  const rs = reviewStats(p);
+  const petWord = p.pet === "سگ" ? "سگی" : p.pet === "گربه" ? "گربه‌ای" : "حیوانی";
+  return (
+    <section className="section pinfo">
+      <div className="sec-head"><h2>معرفی کامل <span>{p.name}</span></h2></div>
+      <div className="card">
+        <h3>برای چه {petWord} مناسب است؟</h3>
+        <p><b>{d.forWhom}</b></p>
+        <p>{d.why}</p>
+      </div>
+      <div className="pinfo-grid">
+        {(d.info.analysis || d.info.facts || d.info.nutrients || d.info.ingredients) && (
+          <div className="card">
+            <h3>ترکیبات و آنالیز</h3>
+            {(d.info.analysis || d.info.facts) && <table><tbody>{[...(d.info.analysis || []), ...(d.info.facts || [])].map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody></table>}
+            {d.info.ingredients && <p className="small"><b>مواد تشکیل‌دهنده:</b> {d.info.ingredients}</p>}
+            {d.info.nutrients && <p className="small"><b>ویتامین‌ها و مواد معدنی:</b> {d.info.nutrients}</p>}
+            <p className="muted small">اعداد طبق مشخصات سازنده است؛ مقدار دقیق روی بسته درج شده.</p>
+          </div>
+        )}
+        {d.info.benefits?.length > 0 && (
+          <div className="card"><h3>مزایا و ویژگی‌ها</h3><ul>{d.info.benefits.map((b) => <li key={b}>{b}</li>)}</ul></div>
+        )}
+        {(d.info.usage || d.info.feeding || d.info.storage) && (
+          <div className="card">
+            <h3>روش و مقدار مصرف</h3>
+            {d.info.feeding && <table><tbody><tr><td><b>وزن حیوان</b></td><td><b>مقدار روزانه</b></td></tr>{d.info.feeding.map(([w, g]) => <tr key={w}><td>{w}</td><td>{g}</td></tr>)}</tbody></table>}
+            {d.info.usage && <ul>{d.info.usage.map((u) => <li key={u}>{u}</li>)}</ul>}
+            {d.info.storage && <p className="small"><b>نگهداری:</b> {d.info.storage}</p>}
+          </div>
+        )}
+      </div>
+      {d.showCompare && (
+        <div className="card">
+          <h3>تفاوت با محصولات مشابه</h3>
+          <div className="scroll"><table><tbody>
+            <tr><td><b>محصول</b></td><td><b>مناسب برای</b></td><td><b>پروتئین</b></td><td><b>هر کیلو</b></td></tr>
+            {d.compare.map((c) => <tr key={c.id}><td>{c.self ? <b>{c.name}</b> : <Link to={`/p/${c.slug}/`}>{c.name}</Link>}</td><td className="small">{c.for || "—"}</td><td>{c.protein || "—"}</td><td>{c.perKg ? fmt(c.perKg) : "—"}</td></tr>)}
+          </tbody></table></div>
+        </div>
+      )}
+      <FaqList items={d.faq} title={`سؤالات متداول ${p.name}`} />
+      <div className="card reviews">
+        <h3>نظرات خریداران {rs && <span className="stars">{"★".repeat(Math.round(rs.avg))}</span>} {rs && <small className="muted">({toFa(rs.avg)} از ۵، {toFa(rs.count)} نظر)</small>}</h3>
+        {rs ? rs.list.map((r, k) => <div className="rv" key={k}><b>{r.name || "خریدار موچولو"}</b> <span className="stars">{"★".repeat(r.rating)}</span><p>{r.text}</p></div>) : <p className="muted">هنوز نظری ثبت نشده است. اگر این محصول را از موچولو خریده‌اید، اولین نظر را شما بنویسید.</p>}
+        <ReviewForm p={p} />
+      </div>
+    </section>
+  );
+}
+
 export default function Product() {
   const { slug } = useParams();
   const { products, visibleProducts, addToCart, wishlist, toggleWish, settings: S, productsLoading } = useApp();
@@ -77,6 +167,7 @@ export default function Product() {
   const jsonLd = [
     productJsonLd(p, absImg),
     breadcrumbJsonLd([["خانه", "/"], ["فروشگاه", "/shop"], [p.category, categoryUrl(p.category)], [p.name, `${url}/`]]),
+    faqJsonLd(productDetails(p, INFO, products).faq),
   ];
 
   const add = () => {
@@ -149,11 +240,13 @@ export default function Product() {
             </button>
           </div>
           <div className="assure">
-            <div><Truck size={20} /> ارسال سریع و رایگان در تهران</div>
+            <div><Truck size={20} /> ارسال سریع در تهران و کرج؛ رایگان برای خرید بالای ۱۰ میلیون</div>
             <div><ShieldCheck size={20} /> ضمانت اصالت و تاریخ مصرف</div>
           </div>
         </motion.div>
       </div>
+
+      <ProductDetails p={p} products={products} />
 
       {(guide.tips.length > 0 || guide.perKg > 0) && (
         <section className="section">

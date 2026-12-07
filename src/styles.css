@@ -674,3 +674,15 @@ a.order-row:hover { border-color: var(--primary); background: var(--soft); }
 .supply-group { border-top: 1px dashed rgba(0,0,0,.12); padding: 8px 0; display: flex; flex-direction: column; gap: 6px; }
 .supply-group > b { color: var(--primary, #118A8C); }
 .supply-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+
+/* معرفی کوتاه بالای محصولات دسته */
+.cat-lead { font-size: 1.02rem; line-height: 2; max-width: 860px; margin: 4px 0 18px; color: var(--text, inherit); opacity: .9; }
+/* بخش‌های تخصصی صفحه محصول */
+.pinfo { display: grid; gap: 16px; }
+.pinfo .card h3 { margin-top: 0; }
+.pinfo table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.pinfo td { padding: 7px 4px; border-bottom: 1px solid rgba(0,0,0,.08); }
+.pinfo td:last-child { text-align: left; font-weight: 600; white-space: nowrap; }
+.pinfo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.reviews .rv { border-bottom: 1px solid rgba(0,0,0,.08); padding: 10px 0; }
+.stars { color: #f5a623; letter-spacing: 2px; }

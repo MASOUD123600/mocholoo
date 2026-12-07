@@ -1,5 +1,6 @@
 // داده ساختاریافته Schema.org — هم در صفحات React و هم در prerender زمان بیلد استفاده می‌شود (بدون JSX)
 import { BRAND, BRANCHES, SITE_URL } from "../config.js";
+import { reviewStats } from "./productInfo.js";
 
 export const fullTitle = (title, homeTitle) => (!title ? homeTitle : title.includes(BRAND.name) ? title : `${title} | ${BRAND.name}`);
 const intlPhone = (p) => (p ? `+98${String(p).replace(/\D/g, "").replace(/^0/, "")}` : undefined);
@@ -92,6 +93,11 @@ export const productJsonLd = (p, image) => {
         itemCondition: "https://schema.org/NewCondition",
         seller: { "@id": `${SITE_URL}/#org` },
       },
+    }),
+    // فقط نظرهای واقعی خریداران که مدیر تأیید کرده
+    ...(reviewStats(p) && {
+      aggregateRating: { "@type": "AggregateRating", ratingValue: reviewStats(p).avg, reviewCount: reviewStats(p).count, bestRating: 5, worstRating: 1 },
+      review: reviewStats(p).list.slice(0, 5).map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.name || "خریدار موچولو" }, reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 }, reviewBody: r.text, datePublished: (r.at || "").slice(0, 10) || undefined })),
     }),
   };
 };

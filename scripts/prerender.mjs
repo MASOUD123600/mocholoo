@@ -8,10 +8,12 @@ import { SEED_PRODUCTS } from "../src/data/seedProducts.js";
 import { productGuide, productTitle } from "../src/lib/productGuide.js";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, fullTitle, productJsonLd, storeJsonLd } from "../src/lib/seoLd.js";
 import { CLUSTERS, TOPICS, blocks, inline } from "../src/lib/richText.js";
+import { productDetails, reviewStats } from "../src/lib/productInfo.js";
 import { PET_SLUGS, brandOf, brandPath, brandProducts, itemListLd, petCatPath, petCatProducts, priceRange } from "../src/lib/landing.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const SEO = JSON.parse(await readFile(new URL("../src/data/seo.json", import.meta.url), "utf8"));
+const INFO = JSON.parse(await readFile(new URL("../src/data/productInfo.json", import.meta.url), "utf8"));
 const LANDING = JSON.parse(await readFile(new URL("../src/data/landing.json", import.meta.url), "utf8"));
 const FIREBASE = JSON.parse(await readFile(new URL("../src/firebase.config.json", import.meta.url), "utf8"));
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -153,7 +155,7 @@ for (const c of SEO.categories) {
       title: c.title,
       description: c.description,
       jsonLd: [breadcrumbJsonLd(trail), faqJsonLd(c.faq)],
-      body: `${crumbs(trail)}<h1>${esc(c.h1)}</h1>${petCatLinks(LANDING.petCategories.filter((x) => x.cat === c.slug))}${productList(products.filter((p) => p.category === c.name))}${paras(c.intro)}${
+      body: `${crumbs(trail)}<h1>${esc(c.h1)}</h1>${c.lead ? `<p>${esc(c.lead)}</p>` : ""}${petCatLinks(LANDING.petCategories.filter((x) => x.cat === c.slug))}${productList(products.filter((p) => p.category === c.name))}${paras(c.intro)}${
         related.length ? `<h2>راهنمای خرید</h2><ul>${related.map((a) => `<li><a href="/blog/${a.slug}/">${esc(a.title)}</a></li>`).join("")}</ul>` : ""
       }${faqHtml(c.faq)}`,
     },
@@ -171,7 +173,7 @@ for (const pet of SEO.pets) {
       title: pet.title,
       description: pet.description,
       jsonLd: breadcrumbJsonLd(trail),
-      body: `${crumbs(trail)}<h1>${esc(pet.h1)}</h1>${petCatLinks(LANDING.petCategories.filter((x) => x.pet === pet.slug))}${productList(products.filter((p) => p.pet === pet.pet || p.pet === "سگ و گربه"))}${paras(pet.intro)}<p><a href="/guide/${pet.slug}/">راهنمای کامل نگهداری ${esc(pet.pet)}</a></p>${articleLinks(ARTICLES.filter((a) => a.topic === pet.slug))}`,
+      body: `${crumbs(trail)}<h1>${esc(pet.h1)}</h1>${pet.lead ? `<p>${esc(pet.lead)}</p>` : ""}${petCatLinks(LANDING.petCategories.filter((x) => x.pet === pet.slug))}${productList(products.filter((p) => p.pet === pet.pet || p.pet === "سگ و گربه"))}${paras(pet.intro)}<p><a href="/guide/${pet.slug}/">راهنمای کامل نگهداری ${esc(pet.pet)}</a></p>${articleLinks(ARTICLES.filter((a) => a.topic === pet.slug))}`,
     },
     { priority: "0.9", changefreq: "weekly" },
   );
@@ -191,7 +193,7 @@ for (const pc of LANDING.petCategories) {
       title: pc.title,
       description: pc.description,
       jsonLd: [breadcrumbJsonLd(trail), faqJsonLd(pc.faq), itemListLd(list, SITE_URL, pc.h1)],
-      body: `${crumbs(trail)}<h1>${esc(pc.h1)}</h1>${priceLine(list, pc.h1)}${productList(list)}${paras(pc.intro)}${brands.length ? `<h2>برندهای ${esc(pc.h1)}</h2>${brandLinks(brands)}` : ""}${
+      body: `${crumbs(trail)}<h1>${esc(pc.h1)}</h1>${pc.lead ? `<p>${esc(pc.lead)}</p>` : ""}${priceLine(list, pc.h1)}${productList(list)}${paras(pc.intro)}${brands.length ? `<h2>برندهای ${esc(pc.h1)}</h2>${brandLinks(brands)}` : ""}${
         arts.length ? `<h2>راهنمای خرید ${esc(pc.h1)}</h2>${articleLinks(arts)}` : ""
       }${faqHtml(pc.faq)}<h2>دسته‌های دیگر ${esc(PET_SLUGS[pc.pet])}</h2>${petCatLinks(LANDING.petCategories.filter((x) => x.pet === pc.pet && x !== pc))}`,
     },
@@ -318,6 +320,21 @@ for (const a of ARTICLES) {
   );
 }
 
+// بخش‌های تخصصی محصول برای نسخه بدون جاوااسکریپت (گوگل)
+const rows = (list) => `<table>${list.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
+function detailsHtml(p) {
+  const d = productDetails(p, INFO, products);
+  const rs = reviewStats(p);
+  const i = d.info;
+  return `<h2>معرفی کامل ${esc(p.name)}</h2><h3>برای چه ${p.pet === "سگ" ? "سگی" : p.pet === "گربه" ? "گربه‌ای" : "حیوانی"} مناسب است؟</h3><p><strong>${esc(d.forWhom)}</strong></p><p>${esc(d.why)}</p>${
+    i.analysis || i.facts ? `<h3>ترکیبات و آنالیز</h3>${rows([...(i.analysis || []), ...(i.facts || [])])}${i.ingredients ? `<p>مواد تشکیل‌دهنده: ${esc(i.ingredients)}</p>` : ""}${i.nutrients ? `<p>ویتامین‌ها و مواد معدنی: ${esc(i.nutrients)}</p>` : ""}` : ""
+  }${i.benefits ? `<h3>مزایا و ویژگی‌ها</h3><ul>${i.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}${
+    i.usage || i.feeding ? `<h3>روش و مقدار مصرف</h3>${i.feeding ? rows([["وزن حیوان", "مقدار روزانه"], ...i.feeding]) : ""}${i.usage ? `<ul>${i.usage.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}${i.storage ? `<p>نگهداری: ${esc(i.storage)}</p>` : ""}` : ""
+  }${d.showCompare ? `<h3>تفاوت با محصولات مشابه</h3><ul>${d.compare.filter((c) => !c.self).map((c) => `<li><a href="/p/${c.slug}/">${esc(c.name)}</a>${c.for ? ` — ${esc(c.for)}` : ""}${c.protein ? ` — پروتئین ${esc(c.protein)}` : ""}</li>`).join("")}</ul>` : ""}${faqHtml(d.faq)}${
+    rs ? `<h3>نظرات خریداران (${rs.avg} از ۵)</h3>${rs.list.map((r) => `<p><strong>${esc(r.name || "خریدار")}</strong>: ${esc(r.text)}</p>`).join("")}` : ""
+  }`;
+}
+
 // محصولات
 for (const p of products) {
   const path = pUrl(p);
@@ -334,14 +351,14 @@ for (const p of products) {
       title: productTitle(p),
       description: `خرید ${p.name} اصل از پت شاپ موچولو. ${p.desc}`.slice(0, 160),
       image,
-      jsonLd: [productJsonLd(p, image), breadcrumbJsonLd(trail)],
+      jsonLd: [productJsonLd(p, image), breadcrumbJsonLd(trail), faqJsonLd(productDetails(p, INFO, products).faq)],
       body: `${crumbs(trail)}<h1>${esc(p.name)}</h1>${image ? `<img src="${image}" alt="${esc(p.name)}" width="420">` : ""}<p>${esc(p.desc)}</p><ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${
         Number(p.price) > 0 ? `<p>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</p>` : "<p>برای استعلام قیمت با ۰۹۱۹۱۰۰۱۹۴۷ تماس بگیرید.</p>"
       }<p>برند: ${brandOf(p, LANDING.brands) ? `<a href="${brandPath(brandOf(p, LANDING.brands))}">${esc(p.brand)}</a>` : esc(p.brand || "-")} — مناسب: ${esc(p.pet)}${(() => { const pc = LANDING.petCategories.find((x) => x.cat === cs && PET_SLUGS[x.pet] === p.pet); return pc ? ` — <a href="${petCatPath(pc)}">${esc(pc.h1)}</a>` : ""; })()}</p>${
         guide.tips.length || guide.perKg
           ? `<h2>راهنمای خرید و استفاده</h2>${guide.perKg ? `<p>قیمت هر کیلو: حدود ${guide.perKg.toLocaleString("fa-IR")} تومان</p>` : ""}<ul>${guide.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
           : ""
-      }${guideLinks.length ? `<h3>مطالب مفید پیش از خرید</h3>${articleLinks(guideLinks)}` : ""}${sameKind.length ? `<h2>محصولات مرتبط</h2>${productList(sameKind)}` : ""}`,
+      }${detailsHtml(p)}${guideLinks.length ? `<h3>مطالب مفید پیش از خرید</h3>${articleLinks(guideLinks)}` : ""}${sameKind.length ? `<h2>محصولات مرتبط</h2>${productList(sameKind)}` : ""}`,
     },
     { priority: "0.8", images: (p.images || []).filter((x) => x.startsWith("/")), title: p.name },
   );

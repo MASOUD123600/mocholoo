@@ -202,6 +202,7 @@ export function CategoryPage() {
           {LANDING.petCategories.filter((x) => x.cat === slug).map((x) => <Link key={x.pet} to={petCatPath(x)} className="chip">{x.h1}</Link>)}
         </div>
       )}
+      {data.lead && <p className="cat-lead">{data.lead}</p>}
       <ProductsOf filter={(p) => p.category === cat.name} />
       <div className="seo-wrap">
         <Intro data={data} />
@@ -233,6 +234,7 @@ export function PetPage() {
         {LANDING.petCategories.filter((x) => x.pet === slug).map((x) => <Link key={x.cat} to={petCatPath(x)} className="chip">{CATEGORIES.find((c) => c.slug === x.cat)?.icon} {x.h1}</Link>)}
         <Link to="/brands/" className="chip">🏷️ برندها</Link>
       </div>
+      {data.lead && <p className="cat-lead">{data.lead}</p>}
       <ProductsOf filter={(p) => p.pet === data.pet || p.pet === "سگ و گربه"} />
       <div className="seo-wrap">
         <Intro data={data} />
@@ -447,6 +449,7 @@ export function PetCategoryPage() {
         {LANDING.petCategories.filter((x) => x.pet === pet).map((x) => <Link key={x.cat} to={petCatPath(x)} className={`chip ${x.cat === slug ? "on" : ""}`}>{x.h1}</Link>)}
         <Link to={`/pet/${pet}/`} className="chip">همه محصولات {petName}</Link>
       </div>
+      {data.lead && <p className="cat-lead">{data.lead}</p>}
       <ProductsOf filter={(p) => list.includes(p)} />
       <div className="seo-wrap">
         <Intro data={data} />
