@@ -132,7 +132,7 @@ export function GuideCards() {
 
 // متن مقاله با فهرست و لینک داخلی
 export function RichText({ text }) {
-  const line = (t) => inline(t).map((x, k) => (x.href ? <Link key={k} to={x.href}>{x.text}</Link> : <span key={k}>{x.text}</span>));
+  const line = (t) => inline(t).map((x, k) => (x.href ? <Link key={k} to={x.href}>{x.text}</Link> : x.bold ? <strong key={k}>{x.text}</strong> : <span key={k}>{x.text}</span>));
   return blocks(text).map((b, i) => {
     if (b.type === "ul") return <ul key={i}>{b.items.map((t, k) => <li key={k}>{line(t)}</li>)}</ul>;
     if (b.type === "ol") return <ol key={i}>{b.items.map((t, k) => <li key={k}>{line(t)}</li>)}</ol>;
@@ -364,7 +364,7 @@ export function ArticlePage() {
   const more = [...related, ...INDEX.articles.filter((x) => x.topic === meta.topic && x.slug !== slug && !related.includes(x))].slice(0, 3);
   return (
     <div className="container section narrow">
-      <Seo title={meta.title} description={meta.description} path={path} jsonLd={[articleJsonLd(meta, path), breadcrumbJsonLd(trail), a && faqJsonLd(a.faq)].filter(Boolean)} />
+      <Seo title={meta.seoTitle || meta.title} description={meta.description} path={path} jsonLd={[articleJsonLd(meta, path), breadcrumbJsonLd(trail), a && faqJsonLd(a.faq)].filter(Boolean)} />
       <Crumbs trail={trail} />
       <article className="card prose article">
         <h1 className="h-title">{a?.h1 || meta.title}</h1>
@@ -480,6 +480,7 @@ export function BrandsPage() {
       <Seo title="برندهای غذا و لوازم سگ و گربه در موچولو" description={`خرید محصولات اصل ${LANDING.brands.slice(0, 8).map((b) => b.name).join("، ")} و برندهای دیگر غذا، تشویقی، مکمل و لوازم سگ و گربه در پت شاپ موچولو.`} path="/brands/" jsonLd={breadcrumbJsonLd(trail)} />
       <Crumbs trail={trail} />
       <h1 className="h-title">برندهای غذا و لوازم سگ و گربه</h1>
+      <p className="cat-lead">در پت شاپ موچولو محصولات اصل برندهای ایرانی و خارجی غذا، تشویقی، مکمل، شیرخشک، خاک و لوازم سگ و گربه را با قیمت به‌روز پیدا می‌کنید. هر برند صفحه جداگانه دارد که در آن همه محصولات موجود، بازه قیمت، توضیح برند، پاسخ سؤالات رایج و مقاله‌های مرتبط آمده است. برای انتخاب بین برندها، سن و شرایط حیوان و بودجه ماهانه را در نظر بگیرید و اگر مطمئن نیستید با مشاوره رایگان موچولو تماس بگیرید.</p>
       <div className="brand-grid">
         {LANDING.brands.map((b) => (
           <Link key={b.slug} to={brandPath(b)} className="card brand-card">
@@ -501,7 +502,8 @@ export function BrandPage() {
   const path = brandPath(b);
   const list = brandProducts(visibleProducts, b, LANDING.brands);
   const trail = [["خانه", "/"], ["برندها", "/brands/"], [b.name, path]];
-  const title = `محصولات ${b.name} (${b.latin})؛ خرید اصل با قیمت به‌روز`;
+  const title = `خرید محصولات ${b.name} (${b.latin}) اصل با قیمت روز`;
+  const brandArticles = INDEX.articles.filter((a) => a.brands?.includes(b.slug)).slice(0, 8);
   const description = b.intro.split(/\n/)[0].slice(0, 158);
   const cats = [...new Set(list.map((p) => p.category))];
   return (
@@ -517,6 +519,12 @@ export function BrandPage() {
           <div className="card soft">
             <h2 className="card-title">دسته‌بندی‌های مرتبط</h2>
             <div className="chips">{cats.map((c) => <Link key={c} className="chip" to={categoryUrl(c)}>{c}</Link>)}</div>
+          </div>
+        )}
+        {brandArticles.length > 0 && (
+          <div className="card soft">
+            <h2 className="card-title">مقاله‌ها و راهنمای خرید {b.name}</h2>
+            {brandArticles.map((a) => <Link key={a.slug} className="list-link row-between" to={`/blog/${a.slug}/`}>{a.title} <ArrowLeft size={15} /></Link>)}
           </div>
         )}
         <FaqList items={b.faq} />

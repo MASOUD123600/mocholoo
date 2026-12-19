@@ -7,6 +7,7 @@ import { Empty, Reveal, Seo } from "../components/ui";
 import { telLink, toFa, waLink } from "../lib/utils";
 import { BranchCards, FaqList, faqJsonLd, storeJsonLd } from "./SeoPages";
 import ABOUT_FAQ from "../data/aboutFaq.json";
+import SHOP_FAQ from "../data/shopFaq.json";
 
 const Doc = ({ title, children }) => (
   <div className="container section narrow">
@@ -48,7 +49,7 @@ export function Contact() {
   return (
     <>
     <div className="container section">
-      <Seo title="تماس با ما" description={`آدرس و تلفن پت شاپ موچولو: ${S.address} — تلفن ${S.phone}`} path="/contact/" />
+      <Seo title="تماس با ما" description={`آدرس و تلفن پت شاپ موچولو: ${S.address} — تلفن ${S.phone}`} path="/contact/" jsonLd={storeJsonLd(S.phone)} />
       <h1 className="h-title">تماس با <span>ما</span></h1>
       <div className="contact-grid">
         {[
@@ -70,21 +71,14 @@ export function Contact() {
   );
 }
 
-const FAQ = [
-  ["ارسال سفارش چقدر طول می‌کشد و هزینه‌اش چقدر است؟", "سفارش‌های تهران و کرج معمولاً همان روز یا روز کاری بعد ارسال می‌شوند. خرید از ۱۰ میلیون تومان به بالا ارسال رایگان دارد؛ برای خریدهای کمتر، هزینه ارسال به عهده خریدار است و هنگام تحویل به پیک پرداخت می‌شود (پس‌کرایه)."],
-  ["محصولات اصل هستند؟", "بله؛ همه محصولات از واردکنندگان و نمایندگی‌های معتبر تهیه می‌شوند و تاریخ مصرف آن‌ها قبل از ارسال بررسی می‌شود."],
-  ["چطور پرداخت کنم؟", "بعد از ثبت سفارش، می‌توانید آنلاین با بله‌پی پرداخت کنید یا مبلغ را کارت به کارت کرده و عکس رسید را در صفحه سفارش بفرستید."],
-  ["کد پیگیری را از کجا ببینم؟", "بلافاصله بعد از ثبت سفارش کد پیگیری نمایش داده می‌شود و همیشه در «حساب کاربری › سفارش‌ها» در دسترس است."],
-  ["امکان مرجوعی هست؟", "کالای سالم و باز نشده تا ۷ روز قابل مرجوع است. در صورت ایراد یا اشتباه در ارسال، هزینه بازگشت با ماست."],
-  ["تخفیف معرفی دوستان چطور کار می‌کند؟", "کد معرف اختصاصی خود را از پنل کاربری بردارید. دوستتان با این کد ثبت‌نام می‌کند و روی اولین خرید تخفیف می‌گیرد و پس از خرید او، یک کد تخفیف هم برای شما صادر می‌شود."],
-];
+const FAQ = SHOP_FAQ.map((f) => [f.q, f.a]);
 
 export function Faq() {
   const [open, setOpen] = useState(0);
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <div className="container section narrow">
-      <Seo title="سؤالات متداول" description="پاسخ سؤالات رایج درباره ارسال، پرداخت، اصالت کالا و مرجوعی در پت شاپ موچولو." path="/faq/" jsonLd={jsonLd} />
+      <Seo title="سؤالات متداول خرید از پت شاپ موچولو" description="پاسخ سؤالات رایج درباره ارسال، پرداخت، اصالت کالا و مرجوعی در پت شاپ موچولو." path="/faq/" jsonLd={jsonLd} />
       <h1 className="h-title">سؤالات <span>متداول</span></h1>
       <div className="faq">
         {FAQ.map(([q, a], k) => (
