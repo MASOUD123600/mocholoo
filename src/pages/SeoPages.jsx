@@ -332,6 +332,15 @@ export function BlogPage() {
   );
 }
 
+function SectionImage({ image }) {
+  if (!(
+    image && typeof image.src === "string" && /^\/products\/[A-Za-z0-9][A-Za-z0-9_-]*\.webp$/.test(image.src) &&
+    typeof image.alt === "string" && image.alt.trim() &&
+    Number.isInteger(image.width) && image.width > 0 && Number.isInteger(image.height) && image.height > 0
+  )) return null;
+  return <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" style={{ maxWidth: "100%", height: "auto" }} />;
+}
+
 function ArticleBody({ a }) {
   return (
     <>
@@ -345,6 +354,7 @@ function ArticleBody({ a }) {
         <section key={i}>
           <h2>{s.h2}</h2>
           <RichText text={s.body} />
+          {s.image && <SectionImage image={s.image} />}
         </section>
       ))}
     </>

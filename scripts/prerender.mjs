@@ -35,7 +35,15 @@ const INDEX = JSON.parse(await readFile(new URL("../src/data/contentIndex.json",
 const GUIDES = await readDir("guides");
 const articleLinks = (list) => `<ul>${list.map((a) => `<li><a href="/blog/${a.slug}/">${esc(a.title)}</a> — ${esc(a.description)}</li>`).join("")}</ul>`;
 const guideLinks = `<ul>${GUIDES.map((g) => `<li><a href="/guide/${g.topic}/">${esc(g.h1)}</a></li>`).join("")}</ul>`;
-const contentBody = (x) => `${x.summary ? `<p><strong>پاسخ کوتاه:</strong> ${line(x.summary)}</p>` : ""}${(x.sections || []).map((s) => `<h2>${esc(s.h2)}</h2>${rich(s.body)}`).join("")}`;
+const sectionImage = (image) => {
+  if (!(
+    image && typeof image.src === "string" && /^\/products\/[A-Za-z0-9][A-Za-z0-9_-]*\.webp$/.test(image.src) &&
+    typeof image.alt === "string" && image.alt.trim() &&
+    Number.isInteger(image.width) && image.width > 0 && Number.isInteger(image.height) && image.height > 0
+  )) return "";
+  return `<img src="${esc(image.src)}" alt="${esc(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async" style="max-width:100%;height:auto" />`;
+};
+const contentBody = (x) => `${x.summary ? `<p><strong>پاسخ کوتاه:</strong> ${line(x.summary)}</p>` : ""}${(x.sections || []).map((s) => `<h2>${esc(s.h2)}</h2>${rich(s.body)}${sectionImage(s.image)}`).join("")}`;
 const crumbs = (trail) => `<nav>${trail.map(([n, p]) => `<a href="${p}">${esc(n)}</a>`).join(" / ")}</nav>`;
 
 function fromFirestore(v) {
