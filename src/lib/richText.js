@@ -32,11 +32,14 @@ export function inline(text) {
     last = re.lastIndex;
   }
   if (last < text.length) parts.push({ text: text.slice(last) });
-  return parts;
+  // **پررنگ**: متن ساده را به تکه‌های عادی و پررنگ می‌شکند
+  return parts.flatMap((p) =>
+    p.href ? [p] : p.text.split(/\*\*/).map((t, i) => (i % 2 ? { text: t, bold: true } : { text: t })).filter((x) => x.text),
+  );
 }
 
 // متن بدون نشانه لینک (برای توضیحات و اسکیما)
-export const plain = (text) => String(text || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+export const plain = (text) => String(text || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "");
 
 export const TOPICS = {
   dog: { name: "سگ", icon: "🐶", label: "راهنمای سگ" },
