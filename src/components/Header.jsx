@@ -23,7 +23,7 @@ export default function Header() {
 
   const search = (e) => {
     e.preventDefault();
-    nav(`/shop${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`);
+    nav(`/shop/${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`);
     setMenu(false);
   };
 
@@ -50,10 +50,12 @@ export default function Header() {
           </Link>
           <nav className="main-nav only-desktop">
             <NavLink to="/" end>خانه</NavLink>
-            <NavLink to="/shop">فروشگاه</NavLink>
+            <NavLink to="/shop/">فروشگاه</NavLink>
             <div className="nav-drop">
               <span>دسته‌بندی‌ها ▾</span>
               <div className="nav-drop-menu">
+                <Link to="/category/dry-food/cat/"><span>🐱</span> غذای خشک گربه</Link>
+                <Link to="/category/dry-food/dog/"><span>🐶</span> غذای خشک سگ</Link>
                 {CATEGORIES.map((c) => (
                   <Link key={c.name} to={categoryUrl(c.name)}>
                     <span>{c.icon}</span> {c.name}
@@ -118,7 +120,9 @@ export default function Header() {
               </form>
               <nav className="mobile-menu" onClick={() => setMenu(false)}>
                 <Link to="/">🏠 خانه</Link>
-                <Link to="/shop">🛍️ همه محصولات</Link>
+                <Link to="/shop/">🛍️ همه محصولات</Link>
+                <Link to="/category/dry-food/cat/">🐱 غذای خشک گربه</Link>
+                <Link to="/category/dry-food/dog/">🐶 غذای خشک سگ</Link>
                 {CATEGORIES.map((c) => (
                   <Link key={c.name} to={categoryUrl(c.name)}>{c.icon} {c.name}</Link>
                 ))}
