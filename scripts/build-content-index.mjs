@@ -8,8 +8,20 @@ const readAll = async (p) => {
   return Promise.all(files.map(async (f) => JSON.parse(await readFile(new URL(f, dir(p)), "utf8"))));
 };
 
+// برندهایی که در متن هر مقاله آمده‌اند (برای لینک «مقاله‌های مرتبط» در صفحه هر برند)
+const LANDING = JSON.parse(await readFile(new URL("../src/data/landing.json", import.meta.url), "utf8"));
+const brandsIn = (a) => {
+  const text = JSON.stringify(a).toLowerCase();
+  // «مفید» کلمه رایج فارسی هم هست؛ فقط لینک یا نام لاتین آن شمرده می‌شود
+  const names = (b) => (b.slug === "mofid" ? ["mofid", "[مفید"] : [b.name, b.latin, ...(b.aliases || [])]);
+  const found = LANDING.brands.filter((b) => names(b).some((n) => n && text.includes(String(n).toLowerCase()))).map((b) => b.slug);
+  return found.length ? found : undefined;
+};
 const articles = (await readAll("articles"))
-  .map(({ slug, topic, cluster, title, description, date, relatedCategory, readMinutes }) => ({ slug, topic, cluster, title, description, date, relatedCategory, readMinutes }))
+  .map((a) => {
+    const { slug, topic, cluster, title, seoTitle, description, date, relatedCategory, readMinutes } = a;
+    return { slug, topic, cluster, title, seoTitle, description, date, relatedCategory, readMinutes, brands: brandsIn(a) };
+  })
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.slug.localeCompare(b.slug));
 const guides = (await readAll("guides")).map(({ topic, title, description, h1 }) => ({ topic, title, description, h1 }));
 

@@ -20,7 +20,7 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const paras = (t) => String(t || "").split(/\n+/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
 const faqHtml = (items = []) => (items.length ? `<h2>سؤالات متداول</h2>${items.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : "");
 // متن مقاله‌ها (فهرست، مراحل، لینک داخلی) — همان قالب صفحه React
-const line = (t) => inline(t).map((x) => (x.href ? `<a href="${esc(x.href)}">${esc(x.text)}</a>` : esc(x.text))).join("");
+const line = (t) => inline(t).map((x) => (x.href ? `<a href="${esc(x.href)}">${esc(x.text)}</a>` : x.bold ? `<strong>${esc(x.text)}</strong>` : esc(x.text))).join("");
 const rich = (t) =>
   blocks(t)
     .map((b) => (b.type === "p" ? `<p>${line(b.text)}</p>` : `<${b.type}>${b.items.map((i) => `<li>${line(i)}</li>`).join("")}</${b.type}>`))
@@ -31,6 +31,7 @@ const readDir = async (sub) => {
   return Promise.all(files.map(async (f) => JSON.parse(await readFile(new URL(f, d), "utf8"))));
 };
 const ARTICLES = await readDir("articles");
+const INDEX = JSON.parse(await readFile(new URL("../src/data/contentIndex.json", import.meta.url), "utf8"));
 const GUIDES = await readDir("guides");
 const articleLinks = (list) => `<ul>${list.map((a) => `<li><a href="/blog/${a.slug}/">${esc(a.title)}</a> — ${esc(a.description)}</li>`).join("")}</ul>`;
 const guideLinks = `<ul>${GUIDES.map((g) => `<li><a href="/guide/${g.topic}/">${esc(g.h1)}</a></li>`).join("")}</ul>`;
@@ -208,7 +209,7 @@ await emit(
     title: "برندهای غذا و لوازم سگ و گربه در موچولو",
     description: `خرید محصولات اصل ${LANDING.brands.slice(0, 8).map((b) => b.name).join("، ")} و برندهای دیگر غذا، تشویقی، مکمل و لوازم سگ و گربه در پت شاپ موچولو.`,
     jsonLd: breadcrumbJsonLd([["خانه", "/"], ["برندها", "/brands/"]]),
-    body: `<h1>برندهای غذا و لوازم سگ و گربه</h1>${brandLinks(LANDING.brands)}`,
+    body: `<h1>برندهای غذا و لوازم سگ و گربه</h1><p>در پت شاپ موچولو محصولات اصل برندهای ایرانی و خارجی غذا، تشویقی، مکمل، شیرخشک، خاک و لوازم سگ و گربه را با قیمت به‌روز پیدا می‌کنید. هر برند صفحه جداگانه دارد که در آن همه محصولات موجود، بازه قیمت، توضیح برند، پاسخ سؤالات رایج و مقاله‌های مرتبط آمده است. برای انتخاب بین برندها، سن و شرایط حیوان و بودجه ماهانه را در نظر بگیرید و اگر مطمئن نیستید با مشاوره رایگان موچولو تماس بگیرید.</p>${brandLinks(LANDING.brands)}`,
   },
   { priority: "0.7", changefreq: "weekly" },
 );
@@ -217,15 +218,16 @@ for (const b of LANDING.brands) {
   const list = brandProducts(products, b, LANDING.brands);
   const trail = [["خانه", "/"], ["برندها", "/brands/"], [b.name, path]];
   const cats = [...new Set(list.map((p) => p.category))].map((n) => CATEGORIES.find((c) => c.name === n)).filter(Boolean);
+  const bArticles = INDEX.articles.filter((a) => a.brands?.includes(b.slug)).slice(0, 8);
   await emit(
     path,
     {
-      title: `محصولات ${b.name} (${b.latin})؛ خرید اصل با قیمت به‌روز`,
+      title: `خرید محصولات ${b.name} (${b.latin}) اصل با قیمت روز`,
       description: b.intro.split(/\n/)[0].slice(0, 158),
       jsonLd: [breadcrumbJsonLd(trail), faqJsonLd(b.faq), itemListLd(list, SITE_URL, `محصولات ${b.name}`), { "@context": "https://schema.org", "@type": "Brand", name: b.latin, alternateName: b.name, url: SITE_URL + path }],
       body: `${crumbs(trail)}<h1>محصولات ${esc(b.name)} ${esc(b.latin)}</h1>${priceLine(list, `محصولات ${b.name} در موچولو`)}${productList(list)}${paras(b.intro)}${
         cats.length ? `<h2>دسته‌بندی‌های مرتبط</h2><ul>${cats.map((c) => `<li><a href="/category/${c.slug}/">${esc(c.name)}</a></li>`).join("")}</ul>` : ""
-      }${faqHtml(b.faq)}<h2>برندهای دیگر</h2>${brandLinks(LANDING.brands.filter((x) => x !== b))}`,
+      }${bArticles.length ? `<h2>مقاله‌ها و راهنمای خرید ${esc(b.name)}</h2>${articleLinks(bArticles)}` : ""}${faqHtml(b.faq)}<h2>برندهای دیگر</h2>${brandLinks(LANDING.brands.filter((x) => x !== b))}`,
     },
     { priority: "0.8", changefreq: "weekly" },
   );
@@ -307,7 +309,7 @@ for (const a of ARTICLES) {
   await emit(
     path,
     {
-      title: a.title,
+      title: a.seoTitle || a.title,
       description: a.description,
       image: "/brand/europet-banner.webp",
       ogType: "article",
@@ -379,10 +381,33 @@ for (const p of products) {
   );
 }
 
+// تماس و سؤالات متداول: با داده ساختاریافته و متن کامل برای گوگل
+{
+  const SHOP_FAQ = JSON.parse(await readFile(new URL("../src/data/shopFaq.json", import.meta.url), "utf8"));
+  await emit(
+    "/contact/",
+    {
+      title: "تماس با پت شاپ موچولو؛ تلفن، اینستاگرام و آدرس شعبه‌ها",
+      description: "شماره تماس، اینستاگرام و آدرس ۶ شعبه پت شاپ موچولو در تهران و کرج؛ برای مشاوره رایگان خرید غذا و لوازم سگ و گربه تماس بگیرید.",
+      jsonLd: storeJsonLd(),
+      body: `<h1>تماس با پت شاپ موچولو</h1><p>برای سفارش تلفنی، پیگیری سفارش یا مشاوره رایگان انتخاب غذا و لوازم سگ و گربه با ما تماس بگیرید یا به یکی از شعبه‌ها سر بزنید. اینستاگرام: <a href="https://www.instagram.com/${BRAND.instagram}/">@${BRAND.instagram}</a></p><h2>شعبه‌ها</h2>${branchList}`,
+    },
+    { priority: "0.5" },
+  );
+  await emit(
+    "/faq/",
+    {
+      title: "سؤالات متداول خرید از پت شاپ موچولو",
+      description: "پاسخ سؤالات رایج درباره زمان و هزینه ارسال، پرداخت، اصالت کالا، کد پیگیری و مرجوعی در پت شاپ آنلاین موچولو.",
+      jsonLd: faqJsonLd(SHOP_FAQ),
+      body: `<h1>سؤالات متداول خرید از پت شاپ موچولو</h1>${SHOP_FAQ.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join("")}<p><a href="/shop/">فروشگاه آنلاین موچولو</a> — <a href="/contact/">تماس با ما</a></p><h2>شعبه‌ها</h2>${branchList}`,
+    },
+    { priority: "0.5" },
+  );
+}
+
 // صفحات ثابت (محتوای اصلی را React می‌سازد؛ اینجا عنوان و توضیحات درست برای خزنده)
 for (const [path, title, description] of [
-  ["/contact/", "تماس با پت شاپ موچولو", "شماره تماس، اینستاگرام و آدرس شعبه‌های پت شاپ موچولو در تهران و کرج."],
-  ["/faq/", "سؤالات متداول خرید", "پاسخ سؤالات رایج درباره ارسال، پرداخت، اصالت کالا و مرجوعی در پت شاپ موچولو."],
   ["/terms/", "قوانین و شرایط خرید", "قوانین خرید، ارسال، پرداخت و مرجوعی کالا در پت شاپ موچولو."],
   ["/privacy/", "حریم خصوصی", "سیاست حفظ حریم خصوصی کاربران پت شاپ موچولو."],
 ]) {
