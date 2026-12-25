@@ -11,6 +11,7 @@ const SOURCES = [
   ["bale", /ble\.ir|bale\.ai/],
   ["ai", /chatgpt|openai|perplexity|gemini|claude\.ai|copilot/],
 ];
+const EVENTS = ["call", "whatsapp", "cart", "checkout", "order"];
 const key = (s) => String(s || "").slice(0, 120).replace(/[.#$[\]~*]/g, "_") || "/";
 
 export const handler = async (event) => {
@@ -26,6 +27,15 @@ export const handler = async (event) => {
 
   // روز به وقت تهران
   const day = new Date(Date.now() + 3.5 * 3600e3).toISOString().slice(0, 10);
+  // کلیک تماس/واتساپ/سبد/سفارش: فقط شمارنده، جدا از بازدید صفحه
+  if (b.event !== undefined) {
+    if (!EVENTS.includes(b.event)) return json(200, { ok: true });
+    const one = FieldValue.increment(1);
+    const contact = b.event === "call" || b.event === "whatsapp";
+    await admin().db.doc(`stats/${day}`).set({ day, events: { [b.event]: one }, ...(contact && { contactPages: { [key(path)]: one } }) }, { merge: true });
+    return json(200, { ok: true });
+  }
+
   const ref = String(b.ref || "");
   const source = ref && !/mocholoo\.ir|netlify\.app/.test(ref) ? SOURCES.find(([, re]) => re.test(ref))?.[0] || "other" : b.newVisitor ? "direct" : "";
   const inc = FieldValue.increment(1);
