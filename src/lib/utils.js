@@ -39,6 +39,9 @@ export const telLink = (p) => "tel:" + toEn(p).replace(/[^\d+]/g, "");
 export const waLink = (p, text = "") =>
   "https://wa.me/98" + toEn(p).replace(/\D/g, "").replace(/^0/, "") + (text ? "?text=" + encodeURIComponent(text) : "");
 
+// متن آماده سفارش واتساپ از روی سبد خرید
+export const cartMessage = (items) => `سلام، می‌خواهم سفارش بدهم:\n${items.map((i) => `• ${i.name} × ${toFa(i.qty)}`).join("\n")}`;
+
 // فشرده‌سازی عکس در مرورگر (برای عکس محصول و رسید) — خروجی data URL با حجم کم
 export function compressImage(file, maxSide = 1000, quality = 0.78, maxBytes = 450_000) {
   return new Promise((resolve, reject) => {

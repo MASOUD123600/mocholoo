@@ -15,6 +15,10 @@ export const brandProducts = (products, brand, brands) => products.filter((p) =>
 export const petCatProducts = (products, catName, petSlug) =>
   products.filter((p) => p.category === catName && (p.pet === PET_SLUGS[petSlug] || p.pet === "سگ و گربه"));
 
+// در صفحه خرید غذای گربه/سگ اول غذای خشک، بعد مرطوب، بعد بقیه محصولات
+const FOOD_ORDER = { "غذای خشک": 0, "غذای مرطوب": 1 };
+export const foodFirst = (list) => [...list].sort((a, b) => (FOOD_ORDER[a.category] ?? 2) - (FOOD_ORDER[b.category] ?? 2));
+
 export const petCatPath = (pc) => `/category/${pc.cat}/${pc.pet}/`;
 export const brandPath = (b) => `/brand/${b.slug}/`;
 
