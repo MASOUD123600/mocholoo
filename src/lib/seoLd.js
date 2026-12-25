@@ -34,6 +34,16 @@ export const branchLd = (b, phone) => ({
   parentOrganization: { "@id": `${SITE_URL}/#org` },
 });
 
+// شرایط مرجوعی واقعی فروشگاه (همان متن صفحه قوانین: کالای سالم و باز نشده تا ۷ روز)
+export const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  "@id": `${SITE_URL}/#returns`,
+  applicableCountry: "IR",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 7,
+  merchantReturnLink: `${SITE_URL}/terms/`,
+};
+
 export const storeJsonLd = (phone = "09191001947") => ({
   "@context": "https://schema.org",
   "@graph": [
@@ -47,6 +57,7 @@ export const storeJsonLd = (phone = "09191001947") => ({
       areaServed: ["تهران", "کرج"],
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon-512.png`,
+      hasMerchantReturnPolicy: RETURN_POLICY,
       sameAs: [`https://www.instagram.com/${BRAND.instagram}/`, ...BRANCHES.filter((b) => b.neshan).map((b) => b.neshan)],
       contactPoint: { "@type": "ContactPoint", telephone: intlPhone(phone), contactType: "customer service", areaServed: ["تهران", "کرج"], availableLanguage: "fa" },
     },
@@ -63,7 +74,7 @@ export const articleJsonLd = (a, path) => ({
   datePublished: a.date,
   dateModified: a.updated || a.date,
   inLanguage: "fa-IR",
-  image: `${SITE_URL}/brand/europet-banner.webp`,
+  image: `${SITE_URL}${a.image || "/brand/europet-banner.webp"}`,
   author: { "@type": "Organization", name: a.author || "تیم موچولو", url: `${SITE_URL}/about` },
   publisher: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: BRAND.siteName, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` } },
   mainEntityOfPage: SITE_URL + path,
@@ -91,7 +102,8 @@ export const productJsonLd = (p, image) => {
         price: Number(p.price) * 10,
         availability: Number(p.stock) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         itemCondition: "https://schema.org/NewCondition",
-        seller: { "@id": `${SITE_URL}/#org` },
+        seller: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: BRAND.siteName },
+        hasMerchantReturnPolicy: RETURN_POLICY,
       },
     }),
     // فقط نظرهای واقعی خریداران که مدیر تأیید کرده
