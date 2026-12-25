@@ -3,8 +3,9 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import { collection, doc, onSnapshot, setDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import { ADMIN_EMAIL, DEFAULT_SETTINGS } from "../config";
-import { SEED_PRODUCTS } from "../data/seedProducts";
+import SNAPSHOT from "../data/productsSnapshot.json"; // نمای اولیه محصولات، ساخته‌شده هنگام build
 import { storage } from "../lib/utils";
+import { trackEvent } from "../lib/track";
 
 const AppCtx = createContext(null);
 export const useApp = () => useContext(AppCtx);
@@ -29,7 +30,7 @@ function applyTheme(s) {
 
 export function AppProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [products, setProducts] = useState(SEED_PRODUCTS);
+  const [products, setProducts] = useState(() => sortProducts(SNAPSHOT));
   const [productsSource, setProductsSource] = useState("seed");
   const [productsLoading, setProductsLoading] = useState(true);
   const [user, setUser] = useState(undefined); // undefined = هنوز مشخص نیست
@@ -116,6 +117,7 @@ export function AppProvider({ children }) {
       const inCart = cart.find((c) => c.id === p.id)?.qty || 0;
       if (p.stock !== undefined && inCart + qty > Number(p.stock)) return notify("موجودی کافی نیست", "err");
       setCart((c) => (c.some((x) => x.id === p.id) ? c.map((x) => (x.id === p.id ? { ...x, qty: x.qty + qty } : x)) : [...c, { id: p.id, qty }]));
+      trackEvent("cart");
       notify(`«${p.name}» به سبد اضافه شد`);
     },
     [cart, notify],
