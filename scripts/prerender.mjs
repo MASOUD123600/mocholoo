@@ -44,6 +44,7 @@ const sectionImage = (image) => {
   return `<img src="${esc(image.src)}" alt="${esc(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async" style="max-width:100%;height:auto" />`;
 };
 const contentBody = (x) => `${x.summary ? `<p><strong>پاسخ کوتاه:</strong> ${line(x.summary)}</p>` : ""}${(x.sections || []).map((s) => `<h2>${esc(s.h2)}</h2>${rich(s.body)}${sectionImage(s.image)}`).join("")}`;
+const imageOf = (a) => (a.sections || []).map((s) => s.image?.src).find(Boolean);
 const crumbs = (trail) => `<nav>${trail.map(([n, p]) => `<a href="${p}">${esc(n)}</a>`).join(" / ")}</nav>`;
 
 function fromFirestore(v) {
@@ -319,9 +320,9 @@ for (const a of ARTICLES) {
     {
       title: a.seoTitle || a.title,
       description: a.description,
-      image: "/brand/europet-banner.webp",
+      image: imageOf(a) || "/brand/europet-banner.webp",
       ogType: "article",
-      jsonLd: [articleJsonLd(a, path), breadcrumbJsonLd(trail), faqJsonLd(a.faq)],
+      jsonLd: [articleJsonLd({ ...a, image: imageOf(a) }, path), breadcrumbJsonLd(trail), faqJsonLd(a.faq)],
       body: `${crumbs(trail)}<article><h1>${esc(a.h1)}</h1><p>${esc(a.author)} — ${esc(a.date)}</p>${contentBody(a)}<p><a href="/guide/${a.topic}/">راهنمای کامل نگهداری ${esc(info.name)}</a>${
         cat ? ` — محصولات مرتبط: <a href="/category/${cat.slug}/">${esc(cat.name)}</a>` : ""
       }</p>${faqHtml(a.faq)}<h2>مقاله‌های مرتبط</h2>${articleLinks(related)}</article>`,
@@ -437,4 +438,23 @@ ${urls
 </urlset>
 `;
 await writeFile(join(DIST, "sitemap.xml"), xml);
+
+// معرفی‌نامه سایت برای دستیارهای هوش مصنوعی (قالب llmstxt.org). گوگل از این فایل استفاده نمی‌کند؛ برای بقیه دستیارهاست.
+{
+  const SHOP_FAQ = JSON.parse(await readFile(new URL("../src/data/shopFaq.json", import.meta.url), "utf8"));
+  const link = (name, path, note) => `- [${name}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
+  const priced = products.filter((p) => Number(p.price) > 0);
+  const llms = [
+    `# ${BRAND.siteName} (Mocholoo)`,
+    `> پت شاپ آنلاین و حضوری موچولو با ${fa(BRANCHES.length)} شعبه در تهران و کرج؛ فروش غذا، تشویقی، مکمل و لوازم سگ و گربه. سایت رسمی: ${SITE_URL} — تلفن: ۰۹۱۹۱۰۰۱۹۴۷ — به‌روزرسانی: ${today}`,
+    `## خرید\n${[link("فروشگاه", "/shop/"), ...CATEGORIES.map((c) => link(c.name, `/category/${c.slug}/`)), ...LANDING.petCategories.map((x) => link(x.h1, petCatPath(x)))].join("\n")}`,
+    `## شعبه‌ها\n${BRANCHES.map((b) => link(`شعبه ${b.name}`, `/branch/${b.slug}/`, b.address)).join("\n")}`,
+    `## ارسال، پرداخت و مرجوعی\n${SHOP_FAQ.map((f) => `- ${f.q} ${f.a}`).join("\n")}`,
+    `## محصولات دارای قیمت (تومان، ${today})\n${priced.map((p) => link(p.name, pUrl(p), `${fa(p.price)} تومان${Number(p.stock) > 0 ? "، موجود" : "، ناموجود"}`)).join("\n")}`,
+    `## برندها\n${LANDING.brands.map((b) => link(`${b.name} (${b.latin})`, brandPath(b))).join("\n")}`,
+    `## راهنماهای نگهداری\n${GUIDES.map((g) => link(g.h1, `/guide/${g.topic}/`)).join("\n")}`,
+    `## مقاله‌ها\n${ARTICLES.map((a) => link(a.title, `/blog/${a.slug}/`, a.description)).join("\n")}`,
+  ].join("\n\n");
+  await writeFile(join(DIST, "llms.txt"), `${llms}\n`);
+}
 console.log(`prerender: ${urls.length} صفحه کامل + sitemap ساخته شد`);

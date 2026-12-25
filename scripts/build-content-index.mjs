@@ -13,14 +13,16 @@ const LANDING = JSON.parse(await readFile(new URL("../src/data/landing.json", im
 const brandsIn = (a) => {
   const text = JSON.stringify(a).toLowerCase();
   // «مفید» کلمه رایج فارسی هم هست؛ فقط لینک یا نام لاتین آن شمرده می‌شود
-  const names = (b) => (b.slug === "mofid" ? ["mofid", "[مفید"] : [b.name, b.latin, ...(b.aliases || [])]);
+  const names = (b) => (b.slug === "mofid" ? ["mofeed", "mofid", "[مفید"] : [b.name, b.latin, ...(b.aliases || [])]);
   const found = LANDING.brands.filter((b) => names(b).some((n) => n && text.includes(String(n).toLowerCase()))).map((b) => b.slug);
   return found.length ? found : undefined;
 };
+// عکس واقعی داخل مقاله (اگر هست) برای گوگل و پیش‌نمایش لینک
+const imageIn = (a) => (a.sections || []).map((s) => s.image?.src).find(Boolean);
 const articles = (await readAll("articles"))
   .map((a) => {
-    const { slug, topic, cluster, title, seoTitle, description, date, relatedCategory, readMinutes } = a;
-    return { slug, topic, cluster, title, seoTitle, description, date, relatedCategory, readMinutes, brands: brandsIn(a) };
+    const { slug, topic, cluster, title, seoTitle, description, date, updated, relatedCategory, readMinutes } = a;
+    return { slug, topic, cluster, title, seoTitle, description, date, updated, relatedCategory, readMinutes, image: imageIn(a), brands: brandsIn(a) };
   })
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.slug.localeCompare(b.slug));
 const guides = (await readAll("guides")).map(({ topic, title, description, h1 }) => ({ topic, title, description, h1 }));
