@@ -9,7 +9,7 @@ import { productGuide, productTitle } from "../src/lib/productGuide.js";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, fullTitle, productJsonLd, storeJsonLd } from "../src/lib/seoLd.js";
 import { CLUSTERS, TOPICS, blocks, inline } from "../src/lib/richText.js";
 import { productDetails, reviewStats } from "../src/lib/productInfo.js";
-import { PET_SLUGS, brandOf, brandPath, brandProducts, itemListLd, petCatPath, petCatProducts, priceRange } from "../src/lib/landing.js";
+import { PET_SLUGS, brandOf, brandPath, brandProducts, foodFirst, itemListLd, petCatPath, petCatProducts, priceRange } from "../src/lib/landing.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const SEO = JSON.parse(await readFile(new URL("../src/data/seo.json", import.meta.url), "utf8"));
@@ -94,7 +94,7 @@ function page({ title, description, path, image, jsonLd = [], body, ogType }) {
   if (image) html = html.replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" data-static content="${image.startsWith("http") ? image : SITE_URL + image}" />`);
   const ld = [].concat(jsonLd).filter(Boolean).map((j) => `<script type="application/ld+json" data-static>${JSON.stringify(j)}</script>`).join("\n    ");
   if (ld) html = html.replace("</head>", `    ${ld}\n  </head>`);
-  const nav = `<header><a href="/">${esc(BRAND.siteName)}</a> · <a href="/shop/">فروشگاه</a> · <a href="/branches/">شعبه‌ها</a> · <a href="/guide/dog/">سگ</a> · <a href="/guide/cat/">گربه</a> · <a href="/guide/bird/">پرندگان</a> · <a href="/blog/">مجله</a> · <a href="/contact/">تماس: ۰۹۱۹۱۰۰۱۹۴۷</a></header>`;
+  const nav = `<header><a href="/">${esc(BRAND.siteName)}</a> · <a href="/shop/">فروشگاه</a> · <a href="/branches/">شعبه‌ها</a> · <a href="/guide/dog/">سگ</a> · <a href="/guide/cat/">گربه</a> · <a href="/guide/bird/">پرندگان</a> · <a href="/blog/">مجله</a> · <a href="tel:09191001947">تماس: ۰۹۱۹۱۰۰۱۹۴۷</a></header>`;
   return html.replace('<div id="root"></div>', `<div id="root"><div class="prerender" style="max-width:960px;margin:24px auto;padding:16px;font-family:Tahoma,sans-serif;line-height:1.9">${nav}<main>${body}</main></div></div>`);
 }
 
@@ -131,7 +131,7 @@ await emit(
     jsonLd: [storeJsonLd(), faqJsonLd(SEO.home.faq)],
     body: `<h1>${esc(SEO.home.h1)}</h1>${paras(SEO.home.intro)}
 <h2>دسته‌بندی محصولات</h2><ul>${CATEGORIES.map((c) => `<li><a href="/category/${c.slug}/">${esc(c.name)}</a></li>`).join("")}</ul>
-<h2>برای گربه و سگ</h2><ul><li><a href="/pet/cat/">لوازم و غذای گربه</a></li><li><a href="/pet/dog/">لوازم و غذای سگ</a></li></ul>${petCatLinks(LANDING.petCategories)}
+<h2>برای گربه و سگ</h2><ul><li><a href="/pet/cat/">خرید غذای گربه و لوازم گربه</a></li><li><a href="/pet/dog/">خرید غذای سگ و لوازم سگ</a></li></ul>${petCatLinks(LANDING.petCategories)}
 <h2>برندها</h2>${brandLinks(LANDING.brands)}
 <h2>شعبه‌های ${esc(BRAND.name)}</h2>${branchList}
 <h2>محصولات</h2>${productList(products)}
@@ -146,10 +146,10 @@ ${faqHtml(SEO.home.faq)}<p>اینستاگرام: <a href="https://www.instagram.
 await emit(
   "/shop/",
   {
-    title: "فروشگاه آنلاین غذا و لوازم سگ و گربه",
-    description: "خرید آنلاین غذای خشک و مرطوب، تشویقی، مکمل، شیرخشک، اسباب‌بازی، لباس و لوازم سگ و گربه از برندهای اصل در پت شاپ موچولو.",
+    title: SEO.shop.title,
+    description: SEO.shop.description,
     jsonLd: breadcrumbJsonLd([["خانه", "/"], ["فروشگاه", "/shop/"]]),
-    body: `<h1>فروشگاه آنلاین ${esc(BRAND.siteName)}</h1>${productList(products)}`,
+    body: `<h1>${esc(SEO.shop.h1)}</h1>${paras(SEO.shop.intro)}<p><a href="/pet/cat/">خرید غذای گربه و لوازم گربه</a> — <a href="/pet/dog/">خرید غذای سگ و لوازم سگ</a></p>${productList(products)}`,
   },
   { priority: "0.8", changefreq: "daily" },
 );
@@ -182,8 +182,8 @@ for (const pet of SEO.pets) {
     {
       title: pet.title,
       description: pet.description,
-      jsonLd: breadcrumbJsonLd(trail),
-      body: `${crumbs(trail)}<h1>${esc(pet.h1)}</h1>${pet.lead ? `<p>${esc(pet.lead)}</p>` : ""}${petCatLinks(LANDING.petCategories.filter((x) => x.pet === pet.slug))}${productList(products.filter((p) => p.pet === pet.pet || p.pet === "سگ و گربه"))}${paras(pet.intro)}<p><a href="/guide/${pet.slug}/">راهنمای کامل نگهداری ${esc(pet.pet)}</a></p>${articleLinks(ARTICLES.filter((a) => a.topic === pet.slug))}`,
+      jsonLd: [breadcrumbJsonLd(trail), faqJsonLd(pet.faq)],
+      body: `${crumbs(trail)}<h1>${esc(pet.h1)}</h1>${pet.lead ? `<p>${esc(pet.lead)}</p>` : ""}${petCatLinks(LANDING.petCategories.filter((x) => x.pet === pet.slug))}${productList(foodFirst(products.filter((p) => p.pet === pet.pet || p.pet === "سگ و گربه")))}${paras(pet.intro)}<p><a href="/guide/${pet.slug}/">راهنمای کامل نگهداری ${esc(pet.pet)}</a></p>${faqHtml(pet.faq)}${articleLinks(ARTICLES.filter((a) => a.topic === pet.slug))}`,
     },
     { priority: "0.9", changefreq: "weekly" },
   );
@@ -364,7 +364,7 @@ for (const p of products) {
       image,
       jsonLd: [productJsonLd(p, image), breadcrumbJsonLd(trail), faqJsonLd(productDetails(p, INFO, products).faq)],
       body: `${crumbs(trail)}<h1>${esc(p.name)}</h1>${image ? `<img src="${image}" alt="${esc(p.name)}" width="420">` : ""}<p>${esc(p.desc)}</p><ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${
-        Number(p.price) > 0 ? `<p>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</p>` : "<p>برای استعلام قیمت با ۰۹۱۹۱۰۰۱۹۴۷ تماس بگیرید.</p>"
+        Number(p.price) > 0 ? `<p>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</p>` : `<p>${Number(p.stock) > 0 ? "این محصول موجود است. " : ""}قیمت آن روزانه تغییر می‌کند؛ برای قیمت امروز و سفارش با <a href="tel:09191001947">۰۹۱۹۱۰۰۱۹۴۷</a> تماس بگیرید.</p>`
       }<p>برند: ${brandOf(p, LANDING.brands) ? `<a href="${brandPath(brandOf(p, LANDING.brands))}">${esc(p.brand)}</a>` : esc(p.brand || "-")} — مناسب: ${esc(p.pet)}${(() => { const pc = LANDING.petCategories.find((x) => x.cat === cs && PET_SLUGS[x.pet] === p.pet); return pc ? ` — <a href="${petCatPath(pc)}">${esc(pc.h1)}</a>` : ""; })()}</p>${
         guide.tips.length || guide.perKg
           ? `<h2>راهنمای خرید و استفاده</h2>${guide.perKg ? `<p>قیمت هر کیلو: حدود ${guide.perKg.toLocaleString("fa-IR")} تومان</p>` : ""}<ul>${guide.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
