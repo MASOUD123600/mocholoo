@@ -34,7 +34,7 @@ export default function Header() {
           <div className="announce-track">
             {[0, 1].map((k) => (
               <span key={k}>
-                {S.announcement} &nbsp;•&nbsp; ☎ {toFa(S.phone)} &nbsp;•&nbsp; {S.workHours} &nbsp;•&nbsp;
+                {S.announcement} &nbsp;•&nbsp; ☎ <a href={telLink(S.phone)}>{toFa(S.phone)}</a> &nbsp;•&nbsp; {S.workHours} &nbsp;•&nbsp;
               </span>
             ))}
           </div>
@@ -67,15 +67,14 @@ export default function Header() {
             <NavLink to="/guide/dog/">سگ</NavLink>
             <NavLink to="/guide/cat/">گربه</NavLink>
             <NavLink to="/blog/">مجله</NavLink>
-            <NavLink to="/contact">تماس</NavLink>
           </nav>
           <form className="search only-desktop" onSubmit={search} role="search">
             <Search size={18} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="جستجوی غذا، تشویقی، برند..." aria-label="جستجو" />
           </form>
           <div className="header-actions">
-            <a className="icon-btn only-desktop" href={telLink(S.phone)} aria-label="تماس">
-              <Phone size={20} />
+            <a className="call-pill" href={telLink(S.phone)} aria-label={`تماس با ${toFa(S.phone)}`}>
+              <Phone size={17} /> <span className="only-mobile">تماس</span><span className="only-desktop" dir="ltr">{toFa(S.phone)}</span>
             </a>
             <Link className="icon-btn only-desktop" to="/account/wishlist" aria-label="علاقه‌مندی‌ها">
               <Heart size={20} />
@@ -134,7 +133,8 @@ export default function Header() {
                 <Link to="/guide/small-pets/">🐹 همستر، خرگوش و ...</Link>
                 <Link to="/blog/">📖 مجله موچولو</Link>
                 <Link to="/about">💚 درباره ما</Link>
-                <Link to="/contact">📞 تماس با ما</Link>
+                <a href={telLink(S.phone)}>📞 تماس: {toFa(S.phone)}</a>
+                <Link to="/contact">📍 راه‌های تماس و نشانی</Link>
                 <Link to="/faq">❓ سؤالات متداول</Link>
               </nav>
             </motion.aside>

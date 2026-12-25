@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Check, Heart, Phone, ShoppingBag } from "lucide-react";
 import { useApp } from "../store/AppContext";
 import { Img } from "./ui";
-import { fmt, telLink } from "../lib/utils";
+import { fmt, telLink, toFa } from "../lib/utils";
 
 export default function ProductCard({ product: p, index = 0 }) {
   const { addToCart, wishlist, toggleWish, settings } = useApp();
@@ -58,17 +58,20 @@ export default function ProductCard({ product: p, index = 0 }) {
                 <div className="price">{fmt(p.price)}</div>
               </>
             ) : (
-              <div className="price-soon">استعلام قیمت</div>
+              <div className="price-soon">{Number(p.stock) > 0 ? "موجود • قیمت روز تلفنی" : "قیمت روز تلفنی"}</div>
             )}
           </div>
           {priced ? (
             <motion.button className={`add-btn ${added ? "is-added" : ""}`} onClick={add} disabled={out} whileTap={{ scale: 0.9 }} aria-label="افزودن به سبد">
               {out ? "ناموجود" : added ? <Check size={18} /> : <ShoppingBag size={18} />}
             </motion.button>
-          ) : (
-            <a className="add-btn add-call" href={telLink(settings.phone)} aria-label="تماس برای استعلام"><Phone size={17} /></a>
-          )}
+          ) : null}
         </div>
+        {!priced && (
+          <a className="card-call" href={telLink(settings.phone)} aria-label={`تماس برای قیمت ${p.name}`}>
+            <Phone size={16} /> <span className="only-mobile">تماس برای قیمت</span><span className="only-desktop" dir="ltr">{toFa(settings.phone)}</span>
+          </a>
+        )}
       </div>
     </motion.article>
   );
