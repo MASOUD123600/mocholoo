@@ -130,7 +130,7 @@ function OrderDetail({ order, onClose }) {
           <p>{toFa(c.mobile)} <a className="btn btn-sm btn-ghost" href={telLink(c.mobile)}><Phone size={14} /> تماس</a> <a className="btn btn-sm btn-ghost" href={waLink(c.mobile)} target="_blank" rel="noopener noreferrer">واتساپ</a></p>
           <p className="muted small">{order.userEmail}</p>
           <p>{c.province}، {c.city}، {c.address}</p>
-          <p>کد پستی: {toFa(c.postalCode)}</p>
+          <p>کد پستی: {toFa(c.postalCode) || "وارد نشده"}</p>
           {c.notes && <p className="alert alert-warn">📝 {c.notes}</p>}
         </div>
         <div className="card soft">

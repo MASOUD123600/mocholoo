@@ -11,6 +11,8 @@ const DAY = 86400000;
 const tehranDay = (ms) => new Date(ms + 3.5 * 3600e3).toISOString().slice(0, 10);
 const SOURCE_NAMES = { google: "گوگل", bing: "سایر موتورهای جستجو", instagram: "اینستاگرام", telegram: "تلگرام", bale: "بله", ai: "هوش مصنوعی (ChatGPT و ...)", direct: "مستقیم / ذخیره‌شده", other: "سایت‌های دیگر" };
 
+const EVENT_NAMES = { call: "زدن دکمه تماس", whatsapp: "زدن دکمه واتساپ", cart: "افزودن به سبد", checkout: "ورود به تکمیل سفارش", order: "ثبت سفارش" };
+
 function MiniBars({ data, label }) {
   const max = Math.max(1, ...data.map((d) => d.v));
   return (
@@ -98,6 +100,8 @@ export default function Stats() {
       pageRows,
       sources: Object.entries(merge("sources")).map(([k, v]) => ({ name: SOURCE_NAMES[k] || k, v })).sort((a, b) => b.v - a.v),
       devices: merge("devices"),
+      events: Object.entries(EVENT_NAMES).map(([k, name]) => ({ name, v: merge("events")[k] || 0 })),
+      contactRows: Object.entries(merge("contactPages")).map(([k, v]) => ({ name: k.startsWith("/p/") ? bySlug[k.split("/")[2]] || k : title(k), v })).sort((a, b) => b.v - a.v).slice(0, 10),
     };
   }, [data, products, range]);
 
@@ -136,6 +140,10 @@ export default function Stats() {
         </div>
       </div>
       <div className="admin-grid">
+        <Ranking title="📞 تماس و خرید" rows={s.events} empty="هنوز داده‌ای نیست." />
+        <Ranking title="📍 مشتری از کدام صفحه تماس گرفت" rows={s.contactRows} empty="هنوز کسی از سایت دکمه تماس را نزده است." />
+      </div>
+      <div className="admin-grid">
         <Ranking title="🛍️ پربازدیدترین محصولات" rows={s.productRows} empty="هنوز بازدید محصولی ثبت نشده." />
         <Ranking title="📖 پربازدیدترین صفحه‌ها و مقاله‌ها" rows={s.pageRows} empty="هنوز بازدیدی ثبت نشده." />
       </div>
@@ -156,7 +164,7 @@ export default function Stats() {
           </a>
         </div>
       </div>
-      <p className="muted small">آمار از ۱۲ آبان ۱۴۰۵ ثبت می‌شود. بازدیدهای خود مدیر و ربات‌ها شمرده نمی‌شوند. «بازدیدکننده» هر دستگاه یک بار در روز حساب می‌شود.</p>
+      <p className="muted small">آمار از ۱۲ آبان ۱۴۰۵ ثبت می‌شود. بازدیدهای خود مدیر و ربات‌ها شمرده نمی‌شوند. «بازدیدکننده» هر دستگاه یک بار در روز حساب می‌شود. شمارش تماس و خرید از ۴ دی ۱۴۰۵ شروع شده است.</p>
     </div>
   );
 }
