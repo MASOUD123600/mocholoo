@@ -1,3 +1,16 @@
+# ربات‌های جستجو و دستیارهای هوش مصنوعی اجازه خواندن همه صفحه‌های عمومی را دارند
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
 User-agent: *
 Allow: /
 Disallow: /admin
