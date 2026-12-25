@@ -9,7 +9,7 @@ import { BRAND, BRANCHES, CATEGORIES, SITE_URL, categoryBySlug, categoryUrl } fr
 import SEO from "../data/seo.json";
 import INDEX from "../data/contentIndex.json";
 import LANDING from "../data/landing.json";
-import { PET_SLUGS, brandOf, brandPath, brandProducts, itemListLd, petCatPath, petCatProducts, priceRange } from "../lib/landing";
+import { PET_SLUGS, brandOf, brandPath, brandProducts, foodFirst, itemListLd, petCatPath, petCatProducts, priceRange } from "../lib/landing";
 import { CLUSTERS, TOPICS, blocks, inline } from "../lib/richText";
 import { articleJsonLd, branchLd, breadcrumbJsonLd, faqJsonLd, storeJsonLd } from "../lib/seoLd";
 import { fmt, telLink, toFa } from "../lib/utils";
@@ -165,9 +165,21 @@ function Intro({ data }) {
   );
 }
 
-function ProductsOf({ filter }) {
+// در گوشی فقط چند خط اول دیده می‌شود تا محصولات زودتر دیده شوند
+function Lead({ text }) {
+  const [open, setOpen] = useState(false);
+  if (!text) return null;
+  return (
+    <div className={`cat-lead ${open ? "open" : ""}`}>
+      <p>{text}</p>
+      {!open && <button className="only-mobile link-more" onClick={() => setOpen(true)}>ادامه توضیح</button>}
+    </div>
+  );
+}
+
+function ProductsOf({ filter, arrange = (x) => x }) {
   const { visibleProducts, productsLoading } = useApp();
-  const list = visibleProducts.filter(filter);
+  const list = arrange(visibleProducts.filter(filter));
   if (productsLoading && !visibleProducts.length) return <SkeletonGrid />;
   return <ProductGrid products={list} empty={<Empty icon="📦" title="به‌زودی محصولات این بخش اضافه می‌شود" />} />;
 }
@@ -202,7 +214,7 @@ export function CategoryPage() {
           {LANDING.petCategories.filter((x) => x.cat === slug).map((x) => <Link key={x.pet} to={petCatPath(x)} className="chip">{x.h1}</Link>)}
         </div>
       )}
-      {data.lead && <p className="cat-lead">{data.lead}</p>}
+      <Lead text={data.lead} />
       <ProductsOf filter={(p) => p.category === cat.name} />
       <div className="seo-wrap">
         <Intro data={data} />
@@ -227,18 +239,19 @@ export function PetPage() {
   const trail = [["خانه", "/"], [data.h1, path]];
   return (
     <div className="container section">
-      <Seo title={data.title} description={data.description} path={path} jsonLd={breadcrumbJsonLd(trail)} />
+      <Seo title={data.title} description={data.description} path={path} jsonLd={[breadcrumbJsonLd(trail), faqJsonLd(data.faq)]} />
       <Crumbs trail={trail} />
       <div className="sec-head"><h1 className="h-title">{data.h1}</h1></div>
       <div className="chips scroll">
         {LANDING.petCategories.filter((x) => x.pet === slug).map((x) => <Link key={x.cat} to={petCatPath(x)} className="chip">{CATEGORIES.find((c) => c.slug === x.cat)?.icon} {x.h1}</Link>)}
         <Link to="/brands/" className="chip">🏷️ برندها</Link>
       </div>
-      {data.lead && <p className="cat-lead">{data.lead}</p>}
-      <ProductsOf filter={(p) => p.pet === data.pet || p.pet === "سگ و گربه"} />
+      <Lead text={data.lead} />
+      <ProductsOf filter={(p) => p.pet === data.pet || p.pet === "سگ و گربه"} arrange={foodFirst} />
       <div className="seo-wrap">
         <Intro data={data} />
         <Link className="btn btn-ghost btn-block" to={`/guide/${slug}/`}><BookOpen size={17} /> راهنمای کامل نگهداری {data.pet}</Link>
+        <FaqList items={data.faq} />
       </div>
       <ArticleCards limit={6} list={INDEX.articles.filter((a) => a.topic === slug)} />
     </div>
@@ -389,8 +402,25 @@ export function ArticlePage() {
           {cat && <> — محصولات مرتبط: <Link to={`/category/${cat.slug}/`}>{cat.name} در فروشگاه {BRAND.name}</Link></>}
         </div>
         {a && <FaqList items={a.faq} />}
+        <CallBox pet={meta.topic} />
       </article>
       <ArticleCards list={more} title={false} />
+    </div>
+  );
+}
+
+// پایان هر مقاله: راه رسیدن به خرید
+function CallBox({ pet }) {
+  const { settings: S } = useApp();
+  const shop = { cat: ["/pet/cat/", "خرید غذای گربه"], dog: ["/pet/dog/", "خرید غذای سگ"] }[pet] || ["/shop/", "دیدن محصولات پت"];
+  return (
+    <div className="call-box">
+      <b>برای حیوان خانگی‌تان چیزی لازم دارید؟</b>
+      <p className="small">موجودی و قیمت روز را تلفنی بپرسید؛ مشاوره رایگان است.</p>
+      <div className="buy-row">
+        <a className="btn btn-p grow" href={telLink(S.phone)}><Phone size={17} /> تماس: {toFa(S.phone)}</a>
+        <Link className="btn btn-ghost" to={shop[0]}>{shop[1]}</Link>
+      </div>
     </div>
   );
 }
@@ -459,7 +489,7 @@ export function PetCategoryPage() {
         {LANDING.petCategories.filter((x) => x.pet === pet).map((x) => <Link key={x.cat} to={petCatPath(x)} className={`chip ${x.cat === slug ? "on" : ""}`}>{x.h1}</Link>)}
         <Link to={`/pet/${pet}/`} className="chip">همه محصولات {petName}</Link>
       </div>
-      {data.lead && <p className="cat-lead">{data.lead}</p>}
+      <Lead text={data.lead} />
       <ProductsOf filter={(p) => list.includes(p)} />
       <div className="seo-wrap">
         <Intro data={data} />

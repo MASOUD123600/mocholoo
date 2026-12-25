@@ -6,6 +6,7 @@ import { useApp } from "../store/AppContext";
 import { Empty, Seo } from "../components/ui";
 import { ProductGrid, SkeletonGrid } from "../components/ProductCard";
 import { CATEGORIES } from "../config";
+import SEO from "../data/seo.json";
 import { toFa } from "../lib/utils";
 
 const norm = (s) => String(s || "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, " ").toLowerCase();
@@ -36,7 +37,7 @@ export default function Shop() {
         (!cat || p.category === cat) &&
         (!pet || p.pet === pet || (pet !== "سگ و گربه" && p.pet === "سگ و گربه")) &&
         (!brand || p.brand === brand) &&
-        (!avail || (Number(p.price) > 0 && Number(p.stock) > 0)) &&
+        (!avail || Number(p.stock) > 0) &&
         (!nq || norm(`${p.name} ${p.brand} ${p.category} ${p.desc}`).includes(nq)),
     );
     if (sort === "cheap") r = [...r].sort((a, b) => (Number(a.price) || 9e12) - (Number(b.price) || 9e12));
@@ -51,13 +52,13 @@ export default function Shop() {
   return (
     <div className="container section">
       <Seo
-        title={title === "همه محصولات" ? "فروشگاه آنلاین لوازم و غذای سگ و گربه" : `خرید ${title}`}
-        description={`خرید ${title} با بهترین قیمت از پت شاپ موچولو؛ محصولات اصل و ارسال سریع در تهران و کرج.`}
+        title={title === "همه محصولات" ? SEO.shop.title : `خرید ${title}`}
+        description={SEO.shop.description}
         path="/shop/"
       />
       <nav className="crumbs"><Link to="/">خانه</Link> / <span>فروشگاه</span>{cat && <> / <span>{cat}</span></>}</nav>
       <div className="sec-head">
-        <h1 className="h-title">{title} <small>({toFa(list.length)} محصول)</small></h1>
+        <h1 className="h-title">{title === "همه محصولات" ? SEO.shop.h1 : title} <small>({toFa(list.length)} محصول)</small></h1>
       </div>
 
       <div className="shop-bar">
@@ -113,6 +114,11 @@ export default function Shop() {
           }
         />
       )}
+      <div className="card prose seo-block section">
+        <h2 className="card-title">راهنمای خرید محصولات پت</h2>
+        {SEO.shop.intro.split("\n\n").map((t) => <p key={t}>{t}</p>)}
+        <p><Link to="/pet/cat/">خرید غذای گربه و لوازم گربه</Link> — <Link to="/pet/dog/">خرید غذای سگ و لوازم سگ</Link> — <Link to="/branches/">شعبه‌های تهران و کرج</Link></p>
+      </div>
     </div>
   );
 }

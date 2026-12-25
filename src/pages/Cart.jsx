@@ -1,10 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Phone, Plus, Trash2 } from "lucide-react";
 import { useApp } from "../store/AppContext";
 import { Empty, Img, Seo } from "../components/ui";
 import { computeTotals } from "../lib/pricing";
-import { fmt, toFa } from "../lib/utils";
+import { cartMessage, fmt, telLink, toFa, waLink } from "../lib/utils";
 
 export default function Cart() {
   const { cartItems, updateQty, removeFromCart, settings, user } = useApp();
@@ -56,7 +56,7 @@ export default function Cart() {
           <ShippingNote t={t} />
           <p className="muted small">کد تخفیف و تخفیف معرفی در مرحله بعد اعمال می‌شود.</p>
           <button className="btn btn-p btn-block btn-lg" onClick={() => nav(user ? "/checkout" : "/login?next=/checkout")}>ادامه فرایند خرید</button>
-          {!user && <p className="muted small center">برای ثبت سفارش وارد حساب کاربری شو یا ثبت‌نام کن.</p>}
+          <PhoneOrder items={cartItems} phone={settings.phone} />
         </aside>
       </div>
     </div>
@@ -73,6 +73,19 @@ export function Steps({ step }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+// راه دوم خرید: سفارش بدون ساختن حساب
+export function PhoneOrder({ items, phone }) {
+  return (
+    <div className="phone-order-box">
+      <b>بدون ثبت‌نام هم می‌شود سفارش داد:</b>
+      <div className="buy-row">
+        <a className="btn btn-ghost grow" href={telLink(phone)}><Phone size={16} /> {toFa(phone)}</a>
+        <a className="btn btn-ghost" href={waLink(phone, cartMessage(items))} target="_blank" rel="noopener noreferrer">واتساپ</a>
+      </div>
+    </div>
   );
 }
 

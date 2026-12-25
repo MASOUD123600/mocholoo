@@ -99,7 +99,7 @@ function Addresses() {
         <div className="stack">
           {list.map((a, k) => (
             <div key={k} className="order-row">
-              <div><b>{a.fullName}</b> — {toFa(a.mobile)}<div className="muted small">{a.city}، {a.address} — کد پستی {toFa(a.postalCode)}</div></div>
+              <div><b>{a.fullName}</b> — {toFa(a.mobile)}<div className="muted small">{a.city}، {a.address}{a.postalCode && ` — کد پستی ${toFa(a.postalCode)}`}</div></div>
               <button className="btn btn-sm btn-ghost" onClick={() => remove(k)}>حذف</button>
             </div>
           ))}

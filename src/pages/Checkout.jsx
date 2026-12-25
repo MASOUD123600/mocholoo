@@ -6,14 +6,15 @@ import { CreditCard, MessageCircle, Tag } from "lucide-react";
 import { db } from "../firebase";
 import { useApp } from "../store/AppContext";
 import { Img, Seo, Spinner } from "../components/ui";
-import { Steps } from "./Cart";
+import { PhoneOrder, Steps } from "./Cart";
+import { trackEvent } from "../lib/track";
 import { computeTotals, couponProblem } from "../lib/pricing";
 import { fmt, genTrackingCode, isValidMobile, toEn, toFa } from "../lib/utils";
 
 const EMPTY = { fullName: "", mobile: "", province: "تهران", city: "تهران", address: "", postalCode: "", notes: "" };
 
 export default function Checkout() {
-  const { user, profile, cartItems, settings: S, notify, clearCart } = useApp();
+  const { user, profile, cartItems, settings: S, notify, clearCart, productsLoading } = useApp();
   const nav = useNavigate();
   const [form, setForm] = useState(EMPTY);
   const [saveAddr, setSaveAddr] = useState(true);
@@ -26,6 +27,8 @@ export default function Checkout() {
   const [busy, setBusy] = useState(false);
   const placed = useRef(false); // بعد از ثبت سفارش، خالی شدن سبد نباید به /cart برگرداند
 
+  useEffect(() => { if (user) trackEvent("checkout"); }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (!profile) return;
     const a = profile.addresses?.[0];
@@ -36,6 +39,7 @@ export default function Checkout() {
   if (user === undefined) return <div className="center-load"><Spinner /></div>;
   if (!cartItems.length && !placed.current) return <Navigate to="/cart" replace />;
 
+  const postal = toEn(form.postalCode).trim();
   const referralFirstOrder = !!profile?.referredBy && !profile?.firstOrderDone;
   const t = computeTotals(cartItems, { settings: S, coupon, uid: user.uid, referralFirstOrder });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -65,14 +69,15 @@ export default function Checkout() {
     e.preventDefault();
     if (!form.fullName.trim() || !form.address.trim()) return notify("نام و آدرس را کامل وارد کن", "err");
     if (!isValidMobile(form.mobile)) return notify("شماره موبایل معتبر نیست (مثل ۰۹۱۲۱۲۳۴۵۶۷)", "err");
-    if (!/^\d{10}$/.test(toEn(form.postalCode).trim())) return notify("کد پستی باید ۱۰ رقم باشد", "err");
+    if (postal && !/^\d{10}$/.test(postal)) return notify("کد پستی باید ۱۰ رقم باشد (یا خالی بگذار)", "err");
+    if (productsLoading) return notify("قیمت‌ها در حال به‌روزرسانی است؛ چند ثانیه دیگر دوباره بزن", "err");
     if (!balePay && !cardPay) return notify("فعلاً روش پرداختی فعال نیست؛ لطفاً تماس بگیرید", "err");
     const over = cartItems.find((i) => i.stock !== undefined && i.qty > Number(i.stock));
     if (over) return notify(`موجودی «${over.name}» کافی نیست`, "err");
 
     setBusy(true);
     try {
-      const customerInfo = { ...form, mobile: toEn(form.mobile).trim(), postalCode: toEn(form.postalCode).trim() };
+      const customerInfo = { ...form, mobile: toEn(form.mobile).trim(), postalCode: postal };
       const trackingCode = genTrackingCode();
       const ref = await addDoc(collection(db, "orders"), {
         userId: user.uid,
@@ -108,6 +113,7 @@ export default function Checkout() {
       // اعلان سفارش جدید به بله مدیر (در صورت تنظیم سرور)
       fetch("/.netlify/functions/notify-order", { method: "POST", body: JSON.stringify({ orderId: ref.id }) }).catch(() => {});
       placed.current = true;
+      trackEvent("order");
       clearCart();
       notify(`سفارش ثبت شد — کد پیگیری: ${trackingCode}`);
       nav(`/order/${ref.id}`, { replace: true });
@@ -136,7 +142,7 @@ export default function Checkout() {
             <div className="form-grid">
               <label className="field full"><span>نام و نام خانوادگی گیرنده *</span><input value={form.fullName} onChange={set("fullName")} autoComplete="name" required /></label>
               <label className="field"><span>موبایل *</span><input value={form.mobile} onChange={set("mobile")} inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required /></label>
-              <label className="field"><span>کد پستی *</span><input value={form.postalCode} onChange={set("postalCode")} inputMode="numeric" placeholder="۱۰ رقم" required /></label>
+              <label className="field"><span>کد پستی (اختیاری)</span><input value={form.postalCode} onChange={set("postalCode")} inputMode="numeric" placeholder="۱۰ رقم" /></label>
               <label className="field"><span>استان</span><input value={form.province} onChange={set("province")} /></label>
               <label className="field"><span>شهر</span><input value={form.city} onChange={set("city")} /></label>
               <label className="field full"><span>آدرس کامل *</span><textarea rows={3} value={form.address} onChange={set("address")} placeholder="خیابان، کوچه، پلاک، واحد" required /></label>
@@ -190,6 +196,7 @@ export default function Checkout() {
           <ShippingNote t={t} />
           <button className="btn btn-p btn-block btn-lg" disabled={busy}>{busy ? <Spinner /> : "ثبت سفارش و رفتن به پرداخت"}</button>
           <p className="muted small center">با ثبت سفارش، <Link to="/terms">قوانین فروشگاه</Link> را می‌پذیرید.</p>
+          <PhoneOrder items={cartItems} phone={S.phone} />
         </aside>
       </form>
     </div>

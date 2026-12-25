@@ -225,12 +225,14 @@ export default function Product() {
                     </motion.button>
                   </div>
                 )}
+                <a className="phone-order" href={telLink(S.phone)}><Phone size={15} /> سؤال دارید یا می‌خواهید تلفنی سفارش بدهید؟ {toFa(S.phone)}</a>
               </>
             ) : (
               <>
-                <div className="price-soon big">قیمت این محصول را تلفنی استعلام کنید</div>
+                {Number(p.stock) > 0 && <div className="stock">موجود است</div>}
+                <div className="price-soon big">قیمت این محصول روزانه تغییر می‌کند؛ برای قیمت امروز و سفارش زنگ بزنید.</div>
                 <div className="buy-row">
-                  <a className="btn btn-p grow" href={telLink(S.phone)}><Phone size={17} /> تماس: {toFa(S.phone)}</a>
+                  <a className="btn btn-p btn-lg grow" href={telLink(S.phone)}><Phone size={17} /> تماس: {toFa(S.phone)}</a>
                   <a className="btn btn-ghost" href={waLink(S.phone, `سلام، قیمت «${p.name}» رو می‌خواستم`)} target="_blank" rel="noopener noreferrer">واتساپ</a>
                 </div>
               </>
@@ -244,6 +246,18 @@ export default function Product() {
             <div><ShieldCheck size={20} /> ضمانت اصالت و تاریخ مصرف</div>
           </div>
         </motion.div>
+      </div>
+
+      <div className="buy-bar only-mobile">
+        {priced ? (
+          <>
+            <a className="buy-bar-call" href={telLink(S.phone)} aria-label="تماس برای مشاوره و سفارش تلفنی"><Phone size={20} /></a>
+            <b>{fmt(p.price)}</b>
+            {out ? <span className="stock out">ناموجود</span> : <button className="btn btn-p" onClick={add}>{added ? "اضافه شد ✓" : "افزودن به سبد"}</button>}
+          </>
+        ) : (
+          <a className="btn btn-p btn-block" href={telLink(S.phone)}><Phone size={18} /> تماس برای قیمت امروز</a>
+        )}
       </div>
 
       <ProductDetails p={p} products={products} />

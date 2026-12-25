@@ -13,6 +13,7 @@ import { auth, db } from "../firebase";
 import { useApp } from "../store/AppContext";
 import { Seo, Spinner } from "../components/ui";
 import { isValidMobile, randomCode, storage, toEn } from "../lib/utils";
+import { PhoneOrder } from "./Cart";
 import { ADMIN_ALIAS, ADMIN_EMAIL } from "../config";
 
 // نام کاربری: حروف انگلیسی کوچک، عدد، _ - و نقطه؛ ۳ تا ۲۰ کاراکتر — در کالکشن usernames یکتا نگه داشته می‌شود
@@ -24,6 +25,12 @@ export const usernameProblem = (u) => {
   if (u === ADMIN_ALIAS.toLowerCase() || u === "admin") return "این نام کاربری رزرو شده است";
   return null;
 };
+
+// هنگام خرید، راه بدون ثبت‌نام هم نشان داده می‌شود
+function OrderByPhone({ next }) {
+  const { cartItems, settings } = useApp();
+  return next === "/checkout" && cartItems.length > 0 ? <PhoneOrder items={cartItems} phone={settings.phone} /> : null;
+}
 
 // ورودی «ایمیل یا نام کاربری» را به ایمیل تبدیل می‌کند
 export async function resolveLoginEmail(id) {
@@ -98,8 +105,9 @@ export function Login() {
       </form>
       <div className="auth-links">
         <Link to="/reset-password">رمز را فراموش کردی؟</Link>
-        <span>حساب نداری؟ <Link to={`/register${sp.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`}>ثبت‌نام کن</Link></span>
+        <span>اولین خریدت است؟ <Link to={`/register${sp.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`}>ثبت‌نام کن</Link></span>
       </div>
+      <OrderByPhone next={next} />
     </AuthShell>
   );
 }
@@ -109,7 +117,7 @@ export function Register() {
   const [sp] = useSearchParams();
   const next = sp.get("next") || "/account";
   const nav = useNavigate();
-  const [f, setF] = useState({ name: "", username: "", phone: "", email: "", pass: "", ref: sp.get("ref") || storage.get("ggj-ref", "") });
+  const [f, setF] = useState({ name: "", phone: "", email: "", pass: "", ref: sp.get("ref") || storage.get("ggj-ref", "") });
   const [busy, setBusy] = useState(false);
   if (user && !busy) return <Navigate to={next} replace />;
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
@@ -119,9 +127,8 @@ export function Register() {
     if (!f.name.trim()) return notify("نامت را وارد کن", "err");
     if (!isValidMobile(f.phone)) return notify("شماره موبایل معتبر نیست", "err");
     if (f.pass.length < 6) return notify("رمز عبور حداقل ۶ کاراکتر", "err");
-    const username = normUsername(f.username);
-    const uProblem = usernameProblem(username);
-    if (uProblem) return notify(uProblem, "err");
+    // نام کاربری خودکار ساخته می‌شود تا ثبت‌نام کوتاه بماند؛ از «اطلاعات حساب» قابل تغییر است
+    const username = `pet_${randomCode(8).toLowerCase()}`;
     setBusy(true);
     try {
       const taken = await getDoc(doc(db, "usernames", username));
@@ -170,14 +177,14 @@ export function Register() {
       <Seo title="ثبت‌نام" noindex />
       <form onSubmit={submit} className="stack">
         <label className="field"><span>نام و نام خانوادگی</span><input value={f.name} onChange={set("name")} autoComplete="name" required /></label>
-        <label className="field"><span>نام کاربری (برای ورود؛ انگلیسی)</span><input dir="ltr" value={f.username} onChange={set("username")} placeholder="ali_pet" autoCapitalize="none" autoComplete="username" required /><small className="muted">فقط انگلیسی؛ فاصله خودکار به _ تبدیل می‌شود</small></label>
         <label className="field"><span>موبایل</span><input value={f.phone} onChange={set("phone")} inputMode="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" autoComplete="tel" required /></label>
         <label className="field"><span>ایمیل</span><input type="email" dir="ltr" value={f.email} onChange={set("email")} autoComplete="email" required /></label>
         <label className="field"><span>رمز عبور</span><input type="password" dir="ltr" value={f.pass} onChange={set("pass")} autoComplete="new-password" placeholder="حداقل ۶ کاراکتر" required /></label>
         <label className="field"><span>کد معرف (اختیاری)</span><input dir="ltr" value={f.ref} onChange={set("ref")} placeholder="اگر دوستت معرفی کرده" /></label>
         <button className="btn btn-p btn-block" disabled={busy}>{busy ? <Spinner /> : "ثبت‌نام"}</button>
       </form>
-      <div className="auth-links"><span>حساب داری؟ <Link to="/login">وارد شو</Link></span></div>
+      <div className="auth-links"><span>حساب داری؟ <Link to={`/login${sp.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`}>وارد شو</Link></span></div>
+      <OrderByPhone next={next} />
     </AuthShell>
   );
 }

@@ -185,7 +185,7 @@ export default function Order() {
           <div className="row-between total"><span>مبلغ کل</span><b>{fmt(order.total)}</b></div>
           <div className="addr-box">
             <b>{order.customerInfo?.fullName}</b> — {toFa(order.customerInfo?.mobile)}
-            <div className="muted small">{order.customerInfo?.city}، {order.customerInfo?.address} — کد پستی {toFa(order.customerInfo?.postalCode)}</div>
+            <div className="muted small">{order.customerInfo?.city}، {order.customerInfo?.address}{order.customerInfo?.postalCode && ` — کد پستی ${toFa(order.customerInfo.postalCode)}`}</div>
           </div>
           <Link className="btn btn-ghost btn-block" to="/account/orders">همه سفارش‌های من</Link>
         </aside>
